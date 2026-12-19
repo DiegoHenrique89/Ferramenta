@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utiliza Fácil: ferramentas gratuitas online para facilitar seu dia</title>
+<meta name="description" content="Calculadoras, conversores, ferramentas de texto e de imagem, geradores e simuladores financeiros. Tudo gratuito, sem cadastro, direto no navegador.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- TODO (Fase 4): canonical absoluto, og:url e og:image serão gerados com o domínio real -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Utiliza Fácil">
+<meta property="og:title" content="Utiliza Fácil: ferramentas gratuitas para facilitar seu dia">
+<meta property="og:description" content="Faça cálculos, converta arquivos e organize textos sem cadastro.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1769AA">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Utiliza Fácil","description":"Ferramentas gratuitas para facilitar seu dia.","inLanguage":"pt-BR"}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3m4 0v4h-4m-3 0v-1"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.7c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14m0 12 4-4-4-4m4 4H7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+</svg>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Utiliza Fácil, página inicial"><span class="logo-mark" aria-hidden="true">UF</span>Utiliza Fácil</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Principal">
+      <a href="/ferramentas">Ferramentas</a>
+      <a href="/calculadoras">Calculadoras</a>
+      <a href="/conversores">Conversores</a>
+      <a href="/financas">Finanças</a>
+      <a href="/artigos">Artigos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero">
+  <div class="wrap">
+    <h1>O que você precisa fazer hoje?</h1>
+    <p class="lead">Encontre ferramentas gratuitas para facilitar sua rotina. Faça cálculos, converta arquivos, organize textos e muito mais.</p>
+    <form class="search" role="search" action="/ferramentas" method="get">
+      <label for="q" class="sr">Buscar ferramenta</label>
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" name="q" type="search" placeholder="Ex.: porcentagem, QR Code, comprimir imagem" autocomplete="off" aria-controls="resultados" aria-expanded="false">
+      <button type="submit">Buscar</button>
+      <ul id="resultados" class="results" role="listbox" hidden></ul>
+    </form>
+    <p class="note">Sem cadastro. Seus dados ficam no seu navegador.</p>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-pop">
+  <h2 id="h-pop">Ferramentas populares</h2>
+  <div class="grid tools">
+    <a class="tool" href="/ferramentas/calculadora-de-porcentagem"><svg class="ico" aria-hidden="true"><use href="#i-percent"/></svg><h3>Calculadora de porcentagem</h3><p>Calcule quanto é X% de um valor, aumentos e variações.</p></a>
+    <a class="tool" href="/ferramentas/calculadora-de-juros-compostos"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg><h3>Juros compostos</h3><p>Veja quanto um valor rende com aportes mensais.</p></a>
+    <a class="tool" href="/ferramentas/contador-de-palavras"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><h3>Contador de palavras</h3><p>Conte palavras, caracteres e parágrafos de um texto.</p></a>
+    <a class="tool" href="/ferramentas/compressor-de-imagens"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><h3>Compressor de imagens</h3><p>Reduza o tamanho da foto sem enviá-la para nenhum servidor.</p></a>
+    <a class="tool" href="/ferramentas/gerador-de-qr-code"><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><h3>Gerador de QR Code</h3><p>Transforme links e textos em QR Code para baixar.</p></a>
+    <a class="tool" href="/ferramentas/gerador-de-senhas"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><h3>Gerador de senhas</h3><p>Crie senhas fortes e aleatórias no tamanho que precisar.</p></a>
+    <a class="tool" href="/ferramentas/calculadora-de-salario-liquido"><svg class="ico" aria-hidden="true"><use href="#i-money"/></svg><h3>Salário líquido</h3><p>Estime descontos de INSS e IRRF sobre o salário bruto.</p></a>
+    <a class="tool" href="/ferramentas/dias-entre-datas"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><h3>Dias entre datas</h3><p>Descubra quantos dias, semanas e meses separam duas datas.</p></a>
+  </div>
+</section>
+
+<aside class="ad" data-ad-slot="home-conteudo" aria-label="Publicidade" hidden></aside>
+
+<section class="wrap block" aria-labelledby="h-cat">
+  <h2 id="h-cat">Categorias</h2>
+  <ul class="cats">
+    <li><a href="/calculadoras"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg><span>Calculadoras</span><small>6 ferramentas</small></a></li>
+    <li><a href="/conversores"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span>Conversores</span><small>4 ferramentas</small></a></li>
+    <li><a href="/ferramentas-de-texto"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><span>Texto</span><small>5 ferramentas</small></a></li>
+    <li><a href="/ferramentas-de-imagem"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Imagem</span><small>5 ferramentas</small></a></li>
+    <li><a href="/financas"><svg class="ico" aria-hidden="true"><use href="#i-money"/></svg><span>Finanças</span><small>4 ferramentas</small></a></li>
+    <li><a href="/ferramentas-digitais"><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><span>Digitais</span><small>4 ferramentas</small></a></li>
+    <li><a href="/tempo-e-datas"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span>Tempo e datas</span><small>2 ferramentas</small></a></li>
+  </ul>
+</section>
+
+<section class="wrap block split">
+  <div aria-labelledby="h-new">
+    <h2 id="h-new">Novidades</h2>
+    <ul class="rows">
+      <li><a href="/ferramentas/simulador-de-financiamento"><strong>Simulador de financiamento</strong><span>Parcelas, juros e total pago</span></a></li>
+      <li><a href="/ferramentas/calculadora-de-ferias"><strong>Calculadora de férias</strong><span>Valor estimado com 1/3 constitucional</span></a></li>
+      <li><a href="/ferramentas/comparador-de-textos"><strong>Comparador de textos</strong><span>Veja o que mudou entre duas versões</span></a></li>
+      <li><a href="/ferramentas/conversor-de-imagem-para-webp"><strong>Imagem para WebP</strong><span>Arquivos menores para seu site</span></a></li>
+    </ul>
+  </div>
+  <div aria-labelledby="h-art">
+    <h2 id="h-art">Artigos</h2>
+    <ul class="rows">
+      <li><a href="/artigos/como-calcular-porcentagem"><strong>Como calcular porcentagem sem erro</strong><span>Os três cálculos mais usados no dia a dia</span></a></li>
+      <li><a href="/artigos/juros-simples-ou-compostos"><strong>Juros simples ou compostos?</strong><span>Entenda a diferença com exemplos</span></a></li>
+      <li><a href="/artigos/como-criar-uma-senha-forte"><strong>Como criar uma senha forte</strong><span>O que realmente importa na hora de proteger contas</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-brand"><strong>Utiliza Fácil</strong><br>Ferramentas gratuitas para facilitar seu dia.</p>
+    <nav aria-label="Rodapé">
+      <a href="/sobre">Sobre nós</a>
+      <a href="/contato">Contato</a>
+      <a href="/politica-de-privacidade">Política de privacidade</a>
+      <a href="/politica-de-cookies">Política de cookies</a>
+      <a href="/termos-de-uso">Termos de uso</a>
+      <a href="/aviso-legal">Aviso legal</a>
+    </nav>
+    <p class="copy">© 2026 Utiliza Fácil. Todos os direitos reservados.</p>
+  </div>
+</footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

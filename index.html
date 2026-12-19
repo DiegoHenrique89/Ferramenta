@@ -16,141 +16,247 @@
 <meta name="theme-color" content="#1769AA">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzE3NjlBQSIvPjx0ZXh0IHg9IjE2IiB5PSIyMiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPlVGPC90ZXh0Pjwvc3ZnPg==" type="image/svg+xml">
 <style>
-:root{--blue:#1769AA;--navy:#102B50;--white:#fff;--bg:#F5F7FA;--text:#5F6B7A;--green:#16A36A;--line:#dde3ea;--r:12px;
---font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root{
+  --blue:#1769aa;--blue-dark:#0f4f86;--navy:#0d2748;--navy-2:#12365f;
+  --white:#fff;--bg:#f4f7fb;--surface:#fff;--text:#526174;--muted:#718096;
+  --green:#0f9d63;--green-dark:#0b7f50;--amber:#f5a623;--line:#dbe4ef;
+  --line-strong:#b8c7d9;--soft:#eaf2fa;--soft-green:#e8f7f0;--danger:#b42318;
+  --danger-bg:#fff1f0;--r:16px;--r-sm:11px;
+  --shadow-sm:0 2px 8px rgba(13,39,72,.06);
+  --shadow:0 14px 36px rgba(13,39,72,.11);
+  --shadow-lg:0 24px 60px rgba(13,39,72,.18);
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;font:1rem/1.6 var(--font);color:var(--text);background:var(--white);-webkit-text-size-adjust:100%}
-h1,h2,h3{color:var(--navy);line-height:1.2;margin:0}
+body{margin:0;font:1rem/1.6 var(--font);color:var(--text);background:var(--bg);-webkit-text-size-adjust:100%}
+h1,h2,h3{color:var(--navy);line-height:1.15;margin:0;letter-spacing:-.025em}
+p{margin-top:0}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
-.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(245,166,35,.75);outline-offset:3px}
+.wrap{width:min(1160px,100% - 2rem);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.6rem 1rem;z-index:20}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.65rem 1rem;z-index:50;border-radius:0 0 10px 0}
 .skip:focus{left:0}
 .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.site-header{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;color:var(--navy)}
-.logo-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;font-size:.9rem}
-.menu-btn{min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:600 .95rem var(--font);cursor:pointer}
-.nav{display:none;width:100%;flex-direction:column;padding-bottom:.75rem}
+/* Header */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(219,228,239,.9);box-shadow:0 4px 24px rgba(13,39,72,.05)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:72px;flex-wrap:wrap;gap:.5rem 1rem}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:850;font-size:1.22rem;color:var(--navy);line-height:1.05}
+.logo-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#1d7fc4,var(--navy));color:#fff;font-size:.92rem;letter-spacing:.02em;box-shadow:0 8px 18px rgba(23,105,170,.28)}
+.logo-text{display:grid}
+.logo-text small{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-top:.18rem}
+.menu-btn{min-height:44px;padding:0 1rem;border:1px solid var(--line-strong);border-radius:11px;background:#fff;color:var(--navy);font:700 .95rem var(--font);cursor:pointer}
+.nav{display:none;width:100%;flex-direction:column;padding-bottom:.8rem}
 .nav.open{display:flex}
-.nav a{padding:.75rem .25rem;font-weight:600;color:var(--navy);border-top:1px solid var(--line)}
+.nav a{padding:.78rem .25rem;font-weight:700;color:var(--navy);border-top:1px solid var(--line)}
 .nav a:hover{color:var(--blue)}
 
-.hero{background:var(--bg);padding:2.5rem 0 2rem;border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);letter-spacing:-.02em;max-width:18ch}
-.lead{max-width:60ch;font-size:1.1rem;margin:.9rem 0 1.5rem}
-.search{position:relative;display:flex;align-items:center;max-width:680px;background:#fff;border:2px solid var(--blue);border-radius:var(--r);padding:.35rem .35rem .35rem .9rem;box-shadow:0 4px 14px rgba(16,43,80,.08)}
-.search .ico{color:var(--blue);margin-right:.5rem}
-.search input{flex:1;min-width:0;border:0;font:1rem var(--font);color:var(--navy);padding:.7rem 0;background:none}
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#dcebf8;background:
+  radial-gradient(circle at 88% 8%,rgba(245,166,35,.28),transparent 28rem),
+  radial-gradient(circle at 8% 110%,rgba(15,157,99,.32),transparent 30rem),
+  linear-gradient(135deg,#0a2242 0%,#123f70 55%,#1769aa 100%);
+  padding:3rem 0 3.4rem}
+.hero::after{content:"";position:absolute;inset:auto -8rem -13rem auto;width:30rem;height:30rem;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 4rem rgba(255,255,255,.025),0 0 0 9rem rgba(255,255,255,.018);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;gap:2rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.38rem .72rem;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#35d99a;box-shadow:0 0 0 4px rgba(53,217,154,.18)}
+.hero h1{color:#fff;font-size:clamp(2.15rem,6vw,4rem);max-width:14ch;margin-top:1rem}
+.lead{max-width:58ch;font-size:1.12rem;margin:1rem 0 1.5rem;color:#dcebf8}
+.search{position:relative;display:flex;align-items:center;max-width:700px;background:#fff;border:2px solid rgba(255,255,255,.9);border-radius:16px;padding:.38rem .38rem .38rem 1rem;box-shadow:var(--shadow-lg)}
+.search .ico{color:var(--blue);margin-right:.55rem}
+.search input{flex:1;min-width:0;border:0;font:1rem var(--font);color:var(--navy);padding:.75rem 0;background:none}
+.search input::placeholder{color:#8494a8}
 .search input:focus-visible{outline:none}
-.search:focus-within{box-shadow:0 0 0 3px rgba(23,105,170,.25)}
-.search button{min-height:44px;padding:0 1.25rem;border:0;border-radius:8px;background:var(--green);color:#fff;font:700 1rem var(--font);cursor:pointer}
-.search button:hover{background:#12905c}
-.results{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;padding:.35rem;list-style:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 24px rgba(16,43,80,.14);z-index:5}
-.results a{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .75rem;border-radius:8px;color:var(--navy);font-weight:600}
-.results a:hover,.results a:focus{background:var(--bg)}
-.results small{color:var(--text);font-weight:400}
-.results .none{padding:.7rem .75rem}
-.note{font-size:.9rem;margin:.9rem 0 0}
+.search:focus-within{box-shadow:0 0 0 4px rgba(245,166,35,.45),var(--shadow-lg)}
+.search button{min-height:48px;padding:0 1.35rem;border:0;border-radius:12px;background:linear-gradient(145deg,#12ad6d,var(--green-dark));color:#fff;font:800 1rem var(--font);cursor:pointer;box-shadow:0 8px 18px rgba(15,157,99,.28)}
+.search button:hover{filter:brightness(1.06)}
+.results{position:absolute;left:0;right:0;top:calc(100% + 8px);margin:0;padding:.4rem;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:8}
+.results a{display:flex;justify-content:space-between;gap:1rem;padding:.75rem .8rem;border-radius:9px;color:var(--navy);font-weight:700}
+.results a:hover,.results a:focus{background:var(--soft)}
+.results small{color:var(--muted);font-weight:500}
+.results .none{padding:.75rem .8rem;color:var(--text)}
+.trust{display:flex;flex-wrap:wrap;gap:.55rem 1.1rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.92rem;font-weight:650;color:#eaf4fd}
+.trust li{display:flex;align-items:center;gap:.4rem}
+.trust .ico{width:18px;height:18px;color:#35d99a;stroke-width:2.4}
+.hero-panel{background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:1.25rem;box-shadow:var(--shadow-lg);color:var(--text)}
+.hero-panel h2{font-size:1.05rem;margin-bottom:.35rem}
+.hero-panel>p{font-size:.92rem;margin-bottom:1rem}
+.quick{display:grid;gap:.55rem}
+.quick a{display:flex;align-items:center;gap:.8rem;padding:.78rem .85rem;border:1px solid var(--line);border-radius:13px;color:var(--navy);font-weight:750;background:#fff;transition:.18s ease}
+.quick a:hover{border-color:#9fc3e2;background:var(--soft);transform:translateX(3px)}
+.quick .ico{width:38px;height:38px;padding:8px;border-radius:11px;background:var(--soft);color:var(--blue)}
+.quick span{flex:1}
+.quick b{color:var(--blue);font-size:1.1rem}
 
-.block{padding:2.5rem 0 0}
-.block:last-of-type{padding-bottom:3rem}
-.block h2{font-size:1.5rem;margin-bottom:1.1rem}
+/* Sections and cards */
+.block{padding:2.8rem 0 0}
+.block:last-of-type{padding-bottom:3.5rem}
+.block h2{font-size:clamp(1.45rem,3vw,1.9rem);margin-bottom:.45rem}
+.section-sub{max-width:68ch;margin-bottom:1.35rem}
 .grid{display:grid;gap:1rem}
-.tool{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.15rem;box-shadow:0 1px 3px rgba(16,43,80,.06)}
-.tool .ico{width:30px;height:30px;color:var(--blue);margin-bottom:.7rem}
-.tool h3{font-size:1.05rem;margin-bottom:.3rem}
+.tool{position:relative;display:flex;flex-direction:column;min-height:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.25rem;box-shadow:var(--shadow-sm);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.tool::after{content:"Abrir ferramenta  →";margin-top:auto;padding-top:1rem;color:var(--blue);font-size:.9rem;font-weight:800}
+.tool .ico{width:50px;height:50px;padding:12px;border-radius:15px;background:linear-gradient(145deg,var(--soft),#f7fbff);color:var(--blue);margin-bottom:1rem}
+.tool h3{font-size:1.06rem;margin-bottom:.35rem}
 .tool p{margin:0;font-size:.95rem}
-.tool:hover{border-color:var(--blue)}
-
-.cats{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
-.cats a{display:flex;align-items:center;gap:.8rem;min-height:56px;padding:.6rem 1rem;background:var(--bg);border-radius:var(--r);color:var(--navy);font-weight:700}
-.cats .ico{color:var(--blue)}
-.cats small{margin-left:auto;color:var(--text);font-weight:400}
-.cats a:hover{background:#e8eef5}
-
-.split{display:grid;gap:2.5rem}
-.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.rows a{display:block;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.tool:hover{border-color:#9fc3e2;box-shadow:var(--shadow);transform:translateY(-4px)}
+.cats{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.cats a{display:flex;align-items:center;gap:.85rem;min-height:64px;padding:.75rem 1rem;background:#fff;border:1px solid var(--line);border-radius:15px;color:var(--navy);font-weight:800;box-shadow:var(--shadow-sm);transition:.18s ease}
+.cats .ico{width:42px;height:42px;padding:9px;border-radius:12px;background:var(--soft);color:var(--blue)}
+.cats small{margin-left:auto;color:var(--muted);font-weight:600;white-space:nowrap}
+.cats a:hover{border-color:#9fc3e2;transform:translateY(-2px);box-shadow:var(--shadow)}
+.split{display:grid;gap:1.2rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:var(--shadow-sm)}
+.rows{list-style:none;margin:0;padding:0}
+.rows a{display:block;padding:.95rem .2rem;border-bottom:1px solid var(--line)}
+.rows li:last-child a{border-bottom:0;padding-bottom:.2rem}
 .rows strong{display:block;color:var(--navy)}
-.rows span{font-size:.95rem}
+.rows span{font-size:.94rem}
 .rows a:hover strong{color:var(--blue)}
+.ad{width:min(1160px,100% - 2rem);margin:2rem auto 0;min-height:90px}
 
-.ad{width:min(1120px,100% - 2rem);margin:2rem auto 0;min-height:90px}
-.ad[hidden]{display:none}
-
-.site-footer{background:var(--navy);color:#c5d0de;padding:2.5rem 0 1.5rem;margin-top:1rem}
-.site-footer .wrap{display:grid;gap:1.5rem}
-.site-footer strong{color:#fff;font-size:1.15rem}
+.site-footer{background:linear-gradient(145deg,#081d38,var(--navy-2));color:#c5d0de;padding:3rem 0 1.6rem;margin-top:1rem}
+.site-footer .wrap{display:grid;gap:1.6rem}
+.site-footer strong{color:#fff;font-size:1.2rem}
 .site-footer p{margin:0}
 .site-footer nav{display:grid;gap:.1rem}
 .site-footer nav a{padding:.55rem 0}
 .site-footer nav a:hover{color:#fff;text-decoration:underline}
 .copy{font-size:.9rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1rem}
 
-@media(min-width:600px){.grid.tools{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.site-footer nav{grid-template-columns:repeat(2,max-content);column-gap:2rem}}
-@media(min-width:860px){
-.menu-btn{display:none}
-.nav{display:flex;flex-direction:row;width:auto;padding:0;gap:1.5rem}
-.nav a{border:0;padding:.5rem 0}
-.hero{padding:4rem 0 3.2rem}
-.grid.tools{grid-template-columns:repeat(4,1fr)}
-.cats{grid-template-columns:repeat(3,1fr)}
-.split{grid-template-columns:1fr 1fr;gap:3rem}
-.site-footer .wrap{grid-template-columns:1fr auto;align-items:start}
-.copy{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.page{padding:2rem 0 3rem}
-.page h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:.6rem 0}
+/* Internal pages */
+.page{padding:1.7rem 0 3.5rem}
+.page h1{font-size:clamp(2rem,4.5vw,2.75rem);margin:.65rem 0 .55rem}
 .page h1:focus{outline:none}
-.page h2{font-size:1.3rem;margin:2rem 0 .2rem}
-.page .grid{margin-top:1rem}
-.crumbs{font-size:.9rem}
-.crumbs a{color:var(--blue);text-decoration:underline}
-.crumbs span{margin:0 .4rem}
-.notice{background:var(--bg);border-left:4px solid var(--blue);border-radius:8px;padding:1rem 1.2rem;margin-top:1.5rem;max-width:62ch}
+.page h2{font-size:1.35rem;margin:2.3rem 0 .35rem}
+.page .grid{margin-top:1.1rem}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem;font-size:.9rem;color:var(--muted)}
+.crumbs a{color:var(--blue);font-weight:700}
+.crumbs a:hover{text-decoration:underline}
+.crumbs span{margin:0 .25rem}
+.tool-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0 0}
+.tool-meta span{display:inline-flex;align-items:center;gap:.35rem;padding:.36rem .68rem;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:.84rem;font-weight:750}
+.tool-meta .ico{width:16px;height:16px;color:var(--green);stroke-width:2.4}
+.notice{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;padding:1.1rem 1.25rem;margin-top:1.5rem;max-width:68ch;box-shadow:var(--shadow-sm)}
 .notice p{margin:0}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.25rem;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;margin-top:1.25rem}
-.btn:hover{background:var(--navy)}
-@media(min-width:600px){.page .grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:860px){.page .grid{grid-template-columns:repeat(3,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.35rem;border-radius:12px;background:linear-gradient(145deg,#1d7fc4,var(--blue-dark));color:#fff;font-weight:800;margin-top:1.25rem;box-shadow:0 9px 20px rgba(23,105,170,.22)}
+.btn:hover{filter:brightness(1.07)}
 
-.tool-ui{margin-top:1.25rem;max-width:640px}
-.tf{display:grid;gap:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem}
-.fld{display:grid;gap:.3rem}
-.fld label{font-weight:600;color:var(--navy)}
-.fld input[type=text],.fld input[type=date],.fld input[type=time],.fld select,.fld textarea,.fld input[type=file]{width:100%;min-height:44px;padding:.6rem .75rem;border:1px solid #b9c4d0;border-radius:8px;font:1rem var(--font);color:var(--navy);background:#fff}
-.fld textarea{resize:vertical}
-.fld.chk{display:flex;align-items:center;gap:.6rem}
-.fld.chk input{width:22px;height:22px}
-.acts{display:flex;gap:.6rem;flex-wrap:wrap}
-.go,.sec{min-height:44px;padding:0 1.3rem;border-radius:8px;font:700 1rem var(--font);cursor:pointer;border:0}
-.go{background:var(--green);color:#fff}.go:hover{background:#12905c}
-.sec{background:#fff;color:var(--navy);border:1px solid #b9c4d0}.sec:hover{background:#eef2f6}
-.err{margin:.8rem 0 0;padding:.8rem 1rem;border-radius:8px;background:#fdecea;color:#8a1c12;border:1px solid #f1b8b2}
-.res{margin-top:1rem}
-.res dl{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.res dl div{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
-.res dl div:last-child{border:0}
-.res dt{color:var(--text)}.res dd{margin:0;font-weight:700;color:var(--navy);text-align:right;overflow-wrap:anywhere}
-.res pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem;margin:.8rem 0 0;font:.95rem/1.5 ui-monospace,Consolas,monospace;color:var(--navy);max-height:340px;overflow:auto}
-.res img{max-width:100%;max-height:320px;margin-top:.8rem;border-radius:8px;border:1px solid var(--line)}
-.res .sec{margin-top:.8rem}
-.how{max-width:62ch}
+/* Tool workspace: the form must make the next action obvious */
+.tool-lead{max-width:76ch;font-size:1.04rem;margin:.85rem 0 .75rem}
+.tool-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .9rem;padding:0;list-style:none}
+.tool-chips li{padding:.42rem .75rem;border-radius:999px;background:var(--soft);color:var(--blue-dark);font-size:.88rem;font-weight:800}
+.tool-ui{display:grid;gap:1rem;margin-top:1rem;max-width:1020px;align-items:start}
+.tf{display:grid;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.25rem;box-shadow:var(--shadow)}
+.form-head{display:flex;gap:.9rem;align-items:flex-start;padding-bottom:.85rem;border-bottom:1px solid var(--line)}
+.step-badge{flex:none;padding:.38rem .65rem;border-radius:999px;background:var(--navy);color:#fff;font-size:.76rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.form-head strong{display:block;color:var(--navy);font-size:1.12rem;line-height:1.3}
+.form-head p{margin:.2rem 0 0;font-size:.94rem}
+.fld{display:grid;gap:.42rem}
+.fld-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.fld label{font-weight:800;color:var(--navy);line-height:1.35}
+.req{flex:none;padding:.16rem .48rem;border-radius:999px;background:var(--soft);color:var(--blue-dark);font-size:.7rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+.req.optional{background:#eef2f6;color:var(--muted)}
+.fld-help{margin:0;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.fld input[type=text],.fld input[type=date],.fld input[type=time],.fld select,.fld textarea,.fld input[type=file]{
+  width:100%;min-height:56px;padding:.78rem .95rem;border:2px solid var(--line-strong);border-radius:13px;
+  font:1.05rem var(--font);color:var(--navy);background:#fbfdff;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.fld input::placeholder,.fld textarea::placeholder{color:#8a99ad}
+.fld input:hover,.fld select:hover,.fld textarea:hover{border-color:#8fb2d1}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(23,105,170,.16)}
+.fld input.invalid,.fld select.invalid,.fld textarea.invalid{border-color:var(--danger);background:var(--danger-bg);box-shadow:0 0 0 4px rgba(180,35,24,.12)}
+.fld textarea{min-height:170px;resize:vertical;line-height:1.55}
+.fld input[type=file]{padding:1rem;border-style:dashed;background:var(--soft);cursor:pointer;font-size:.98rem}
+.fld.chk{display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:13px;background:#fbfdff;cursor:pointer}
+.fld.chk:hover{border-color:#9fc3e2;background:var(--soft)}
+.fld.chk input{width:23px;height:23px;accent-color:var(--blue);flex:none}
+.privacy-note{display:flex;gap:.55rem;align-items:flex-start;margin:0;padding:.8rem .9rem;border-radius:12px;background:var(--soft-green);color:#155e42;font-size:.9rem;line-height:1.45}
+.privacy-note .ico{width:20px;height:20px;margin-top:.05rem;color:var(--green-dark)}
+.acts{display:flex;gap:.7rem;flex-wrap:wrap;padding-top:.15rem}
+.go,.sec{min-height:54px;padding:0 1.45rem;border-radius:13px;font:850 1rem var(--font);cursor:pointer;transition:.16s ease}
+.go{flex:1 1 210px;border:0;background:linear-gradient(145deg,#12ad6d,var(--green-dark));color:#fff;box-shadow:0 11px 24px rgba(15,157,99,.25)}
+.go:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.sec{background:#fff;color:var(--navy);border:1.5px solid var(--line-strong)}
+.sec:hover{background:#eef4fa;border-color:#8fb2d1}
+.tool-side{display:grid;gap:1rem}
+.err{margin:0;padding:1rem 1.1rem;border-radius:15px;background:var(--danger-bg);color:#7a271a;border:1px solid #f3b8b1;font-weight:650;box-shadow:var(--shadow-sm)}
+.res{min-height:190px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.25rem;box-shadow:var(--shadow)}
+.result-empty{display:grid;place-items:center;min-height:150px;text-align:center;padding:1rem;border:2px dashed var(--line-strong);border-radius:16px;background:#fbfdff}
+.result-empty .ico{width:42px;height:42px;padding:9px;border-radius:13px;background:var(--soft);color:var(--blue);margin-bottom:.65rem}
+.result-empty strong{display:block;color:var(--navy);font-size:1.05rem}
+.result-empty p{max-width:34ch;margin:.3rem 0 0;font-size:.92rem}
+.result-head{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}
+.result-head .ico{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--soft-green);color:var(--green-dark);stroke-width:2.3}
+.result-head strong{display:block;color:var(--navy);font-size:1.08rem;line-height:1.25}
+.result-head span{display:block;font-size:.86rem;color:var(--muted)}
+.res dl{margin:0;display:grid;gap:.65rem}
+.res dl div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:13px;background:#fbfdff}
+.res dl div.primary{border-color:#a9dcc5;background:linear-gradient(145deg,var(--soft-green),#fbfffd)}
+.res dt{color:var(--text);font-weight:650;min-width:0}
+.res dd{margin:0;font-weight:850;color:var(--navy);text-align:right;white-space:nowrap;flex:none;font-size:1.05rem}
+.res dl div.primary dd{font-size:1.35rem;color:var(--green-dark)}
+.res pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfdff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin:0;font:.96rem/1.55 ui-monospace,Consolas,monospace;color:var(--navy);max-height:360px;overflow:auto}
+.res img{max-width:100%;max-height:340px;margin-top:.8rem;border-radius:13px;border:1px solid var(--line)}
+.res .sec{width:100%;margin-top:.9rem}
+.qr-box{text-align:center;margin-top:1rem}
+.qr-box img{width:min(100%,340px);height:auto;margin:0 auto;padding:14px;background:#fff;image-rendering:pixelated}
+.qr-box .btn{width:100%;margin-top:1rem}
+.qr-box p{margin:.8rem 0 0;font-size:.9rem}
+.how{max-width:1020px;margin-top:1.2rem;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.35rem;box-shadow:var(--shadow-sm)}
+.how h2{margin:0 0 .55rem;font-size:1.22rem}
+.how p{margin:0;max-width:78ch}
 
-.doc{max-width:68ch}
+.doc{max-width:820px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.5rem;box-shadow:var(--shadow-sm)}
 .doc .upd{font-size:.9rem;margin:0 0 1.2rem}
 .doc h2{font-size:1.25rem;margin:1.8rem 0 .5rem}
-.doc p{margin:.6rem 0}
-.doc ul{padding-left:1.3rem;margin:.6rem 0}
-.doc li{margin:.35rem 0}
-.doc a{color:var(--blue);text-decoration:underline;overflow-wrap:anywhere}
+.doc p{margin:.65rem 0}
+.doc ul{padding-left:1.3rem;margin:.65rem 0}
+.doc li{margin:.38rem 0}
+.doc a{color:var(--blue);font-weight:650;text-decoration:underline;overflow-wrap:anywhere}
 mark{background:#fff3b0;color:var(--navy);padding:0 .25rem;border-radius:3px}
+
+@media(min-width:600px){
+  .grid.tools{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .site-footer nav{grid-template-columns:repeat(2,max-content);column-gap:2rem}
+  .page .grid{grid-template-columns:repeat(2,1fr)}
+  .tf,.res{padding:1.5rem}
+}
+@media(min-width:860px){
+  .menu-btn{display:none}
+  .nav{display:flex;flex-direction:row;width:auto;padding:0;gap:.35rem}
+  .nav a{border:0;padding:.55rem .8rem;border-radius:999px}
+  .nav a:hover{background:var(--soft)}
+  .hero{padding:4.6rem 0 4.2rem}
+  .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(310px,.65fr)}
+  .grid.tools{grid-template-columns:repeat(4,1fr)}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .site-footer .wrap{grid-template-columns:1fr auto;align-items:start}
+  .copy{grid-column:1/-1}
+  .page .grid{grid-template-columns:repeat(3,1fr)}
+  .tool-ui{grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr)}
+  .tool-side{position:sticky;top:96px}
+}
+@media(max-width:520px){
+  .wrap{width:min(100% - 1.25rem,1160px)}
+  .search{padding-left:.8rem}
+  .search button{padding:0 1rem}
+  .acts{display:grid}
+  .go,.sec{width:100%}
+  .res dl div{align-items:flex-start;flex-direction:column;gap:.25rem}
+  .res dd{text-align:left}
+  .form-head{display:grid}
+  .step-badge{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Utiliza Fácil","description":"Ferramentas gratuitas para facilitar seu dia.","inLanguage":"pt-BR"}</script>
 </head>
@@ -165,13 +271,16 @@ mark{background:#fff3b0;color:var(--navy);padding:0 .25rem;border-radius:3px}
 <symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.7c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14m0 12 4-4-4-4m4 4H7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.6 2.9 7.9 7 9.8 4.1-1.9 7-5.2 7-9.8V5.8L12 3Z"/><path d="m9 12 2 2 4-4.5"/></symbol>
+<symbol id="i-result" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5m-5 4h8"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 </svg>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="logo" href="#/" aria-label="Utiliza Fácil, página inicial"><span class="logo-mark" aria-hidden="true">UF</span>Utiliza Fácil</a>
+    <a class="logo" href="#/" aria-label="Utiliza Fácil, página inicial"><span class="logo-mark" aria-hidden="true">UF</span><span class="logo-text">Utiliza Fácil<small>Ferramentas online</small></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav" aria-label="Principal">
       <a href="#/ferramentas">Ferramentas</a>
@@ -186,30 +295,48 @@ mark{background:#fff3b0;color:var(--navy);padding:0 .25rem;border-radius:3px}
 <main id="conteudo">
 <div id="home">
 <section class="hero">
-  <div class="wrap">
-    <h1>O que você precisa fazer hoje?</h1>
-    <p class="lead">Encontre ferramentas gratuitas para facilitar sua rotina. Faça cálculos, converta arquivos, organize textos e muito mais.</p>
-    <form class="search" role="search">
-      <label for="q" class="sr">Buscar ferramenta</label>
-      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
-      <input id="q" name="q" type="search" placeholder="Ex.: porcentagem, QR Code, comprimir imagem" autocomplete="off" aria-controls="resultados" aria-expanded="false">
-      <button type="submit">Buscar</button>
-      <ul id="resultados" class="results" role="listbox" hidden></ul>
-    </form>
-    <p class="note">Sem cadastro. Seus dados ficam no seu navegador.</p>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Ferramentas gratuitas online</span>
+      <h1>Resolva tarefas do dia a dia em poucos cliques</h1>
+      <p class="lead">Calcule, converta, organize textos e ajuste imagens sem cadastro. Escolha uma ferramenta, preencha os campos indicados e veja o resultado na hora.</p>
+      <form class="search" role="search">
+        <label for="q" class="sr">Buscar ferramenta</label>
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" name="q" type="search" placeholder="O que você precisa? Ex.: porcentagem, QR Code, imagem" autocomplete="off" aria-controls="resultados" aria-expanded="false">
+        <button type="submit">Buscar</button>
+        <ul id="resultados" class="results" role="listbox" hidden></ul>
+      </form>
+      <ul class="trust">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sem cadastro</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Direto no navegador</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Seus dados ficam no seu aparelho</li>
+      </ul>
+    </div>
+    <aside class="hero-panel" aria-labelledby="h-rapido">
+      <h2 id="h-rapido">Acesso rápido</h2>
+      <p>Comece por uma das ferramentas mais procuradas:</p>
+      <div class="quick">
+        <a href="#/ferramentas/calculadora-de-porcentagem"><svg class="ico" aria-hidden="true"><use href="#i-percent"/></svg><span>Calculadora de porcentagem</span><b aria-hidden="true">→</b></a>
+        <a href="#/ferramentas/calculadora-de-juros-compostos"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg><span>Juros compostos</span><b aria-hidden="true">→</b></a>
+        <a href="#/ferramentas/gerador-de-qr-code"><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><span>Gerador de QR Code</span><b aria-hidden="true">→</b></a>
+        <a href="#/ferramentas/compressor-de-imagens"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Compressor de imagens</span><b aria-hidden="true">→</b></a>
+      </div>
+    </aside>
   </div>
 </section>
 
 <section class="wrap block" aria-labelledby="h-pop">
   <h2 id="h-pop">Ferramentas populares</h2>
+  <p class="section-sub">Escolha uma ferramenta para abrir a tela de uso. Cada uma mostra exatamente onde digitar e onde o resultado aparece.</p>
   <div class="grid tools">
     <a class="tool" href="#/ferramentas/calculadora-de-porcentagem"><svg class="ico" aria-hidden="true"><use href="#i-percent"/></svg><h3>Calculadora de porcentagem</h3><p>Calcule quanto é X% de um valor, aumentos e variações.</p></a>
     <a class="tool" href="#/ferramentas/calculadora-de-juros-compostos"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg><h3>Juros compostos</h3><p>Veja quanto um valor rende com aportes mensais.</p></a>
     <a class="tool" href="#/ferramentas/contador-de-palavras"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><h3>Contador de palavras</h3><p>Conte palavras, caracteres e parágrafos de um texto.</p></a>
     <a class="tool" href="#/ferramentas/compressor-de-imagens"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><h3>Compressor de imagens</h3><p>Reduza o tamanho da foto sem enviá-la para nenhum servidor.</p></a>
-    <a class="tool" href="#/ferramentas/gerador-de-qr-code"><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><h3>Gerador de QR Code</h3><p>Transforme links e textos em QR Code para baixar.</p></a>
+    <a class="tool" href="#/ferramentas/gerador-de-qr-code"><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><h3>Gerador de QR Code</h3><p>Transforme links e textos em QR Code para baixar em PNG.</p></a>
     <a class="tool" href="#/ferramentas/gerador-de-senhas"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><h3>Gerador de senhas</h3><p>Crie senhas fortes e aleatórias no tamanho que precisar.</p></a>
-    <a class="tool" href="#/ferramentas/calculadora-de-salario-liquido"><svg class="ico" aria-hidden="true"><use href="#i-money"/></svg><h3>Salário líquido</h3><p>Estime descontos de INSS e IRRF sobre o salário bruto.</p></a>
+    <a class="tool" href="#/ferramentas/calculadora-de-salario-liquido"><svg class="ico" aria-hidden="true"><use href="#i-money"/></svg><h3>Salário líquido</h3><p>Estime INSS, Imposto de Renda e quanto sobra do salário.</p></a>
     <a class="tool" href="#/ferramentas/dias-entre-datas"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><h3>Dias entre datas</h3><p>Descubra quantos dias, semanas e meses separam duas datas.</p></a>
   </div>
 </section>
@@ -217,7 +344,8 @@ mark{background:#fff3b0;color:var(--navy);padding:0 .25rem;border-radius:3px}
 <aside class="ad" data-ad-slot="home-conteudo" aria-label="Publicidade" hidden></aside>
 
 <section class="wrap block" aria-labelledby="h-cat">
-  <h2 id="h-cat">Categorias</h2>
+  <h2 id="h-cat">Explore por categoria</h2>
+  <p class="section-sub">Calculadoras, conversores, texto, imagem, finanças e utilidades digitais em um só lugar.</p>
   <ul class="cats">
     <li><a href="#/calculadoras"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg><span>Calculadoras</span><small>6 ferramentas</small></a></li>
     <li><a href="#/conversores"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span>Conversores</span><small>4 ferramentas</small></a></li>
@@ -230,16 +358,16 @@ mark{background:#fff3b0;color:var(--navy);padding:0 .25rem;border-radius:3px}
 </section>
 
 <section class="wrap block split">
-  <div aria-labelledby="h-new">
+  <div class="panel" aria-labelledby="h-new">
     <h2 id="h-new">Novidades</h2>
     <ul class="rows">
       <li><a href="#/ferramentas/simulador-de-financiamento"><strong>Simulador de financiamento</strong><span>Parcelas, juros e total pago</span></a></li>
-      <li><a href="#/ferramentas/calculadora-de-ferias"><strong>Calculadora de férias</strong><span>Valor estimado com 1/3 constitucional</span></a></li>
+      <li><a href="#/ferramentas/calculadora-de-ferias"><strong>Calculadora de férias</strong><span>Valor estimado com 1/3 constitucional e abono</span></a></li>
       <li><a href="#/ferramentas/comparador-de-textos"><strong>Comparador de textos</strong><span>Veja o que mudou entre duas versões</span></a></li>
       <li><a href="#/ferramentas/conversor-de-imagem-para-webp"><strong>Imagem para WebP</strong><span>Arquivos menores para seu site</span></a></li>
     </ul>
   </div>
-  <div aria-labelledby="h-art">
+  <div class="panel" aria-labelledby="h-art">
     <h2 id="h-art">Artigos</h2>
     <ul class="rows">
       <li><a href="#/artigos/como-calcular-porcentagem"><strong>Como calcular porcentagem sem erro</strong><span>Os três cálculos mais usados no dia a dia</span></a></li>
@@ -296,7 +424,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function link(href,text,c){var a=el('a',c,text);a.href=href;return a}
 function crumbs(items){var n=el('nav','crumbs');n.setAttribute('aria-label','Você está em');
 items.forEach(function(it,i){if(i)n.appendChild(el('span',null,'›'));n.appendChild(it[1]?link(it[1],it[0]):el('span',null,it[0]))});return n}
-function card(t){var a=link('#/ferramentas/'+t.slug,'','tool');a.appendChild(el('h3',null,t.name));a.appendChild(el('p',null,t.cat));return a}
+function card(t){var a=link('#/ferramentas/'+t.slug,'','tool'),icons={'Calculadoras':'#i-calc','Conversores':'#i-swap','Texto':'#i-text','Imagem':'#i-image','Finanças':'#i-money','Digitais':'#i-qr','Tempo e datas':'#i-cal'};a.innerHTML='<svg class="ico" aria-hidden="true"><use href="'+(icons[t.cat]||'#i-calc')+'"/></svg>';a.appendChild(el('h3',null,t.name));a.appendChild(el('p',null,t.cat));return a}
 function grid(items){var g=el('div','grid tools');items.forEach(function(t){g.appendChild(card(t))});return g}
 function closeMenu(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}
 function closeList(){list.hidden=true;input.setAttribute('aria-expanded','false')}
@@ -317,13 +445,13 @@ function fHM(x){var s=x<0?'-':'';x=Math.abs(x);var h=Math.floor(x/60),m=x%60;ret
 function rnd(n){var lim=Math.floor(4294967296/n)*n,x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=lim);return x%n}
 function pos(x,l){if(x<0)throw Error('«'+l+'» não pode ser negativo.')}
 
-TOOLS['calculadora-de-porcentagem']={f:[['a','Valor A','n',''],['b','Valor B','n','']],
+TOOLS['calculadora-de-porcentagem']={lead:'Informe os dois valores nos campos abaixo. A calculadora mostra três resultados: quanto é A% de B, quanto A representa de B e a variação de A para B.',chips:['A% de B','A em relação a B','Variação de A para B'],f:[['a','Primeiro valor (A)','n','',null,0,'Ex.: 20','Digite aqui a porcentagem ou o valor inicial. Exemplo: para descobrir 20% de 150, digite 20 neste campo.'],['b','Segundo valor (B)','n','',null,0,'Ex.: 150','Digite aqui o valor total ou de referência. No exemplo de 20% de 150, digite 150 neste campo.']],
 h:'Digite dois valores e veja os três cálculos mais usados: quanto é A% de B, A representa quantos % de B e a variação percentual de A para B. Exemplo: A = 20 e B = 150 resulta em 30 (20% de 150), 13,33% (20 em relação a 150) e variação de 650%.',
 run:function(v){var o=[[F(v.a)+'% de '+F(v.b),F(v.a/100*v.b)]];if(v.b!==0)o.push([F(v.a)+' é quantos % de '+F(v.b),F(v.a/v.b*100)+'%']);if(v.a!==0)o.push(['Variação de '+F(v.a)+' para '+F(v.b),F((v.b-v.a)/Math.abs(v.a)*100)+'%']);return o}};
 TOOLS['calculadora-de-juros-compostos']={f:[['p','Valor inicial (R$)','n','1000'],['a','Aporte mensal (R$)','n','0'],['i','Taxa de juros (% ao mês)','n','1'],['n','Período (meses)','n','12']],
 h:'Calcula o montante com juros compostos e aportes feitos no fim de cada mês: M = P·(1+i)ⁿ + A·((1+i)ⁿ − 1)/i. É uma simulação matemática: não considera impostos, taxas nem inflação e não é promessa de rendimento. Use a taxa mensal; para converter de anual, calcule (1 + taxa anual)^(1/12) − 1.',
 run:function(v){pos(v.p,'Valor inicial');pos(v.a,'Aporte');pos(v.i,'Taxa');if(v.n<1||v.n%1)throw Error('O período deve ser um número inteiro de meses, maior que zero.');var i=v.i/100,f=Math.pow(1+i,v.n),m=i===0?v.p+v.a*v.n:v.p*f+v.a*(f-1)/i,t=v.p+v.a*v.n;return[['Valor final',R(m)],['Total investido',R(t)],['Juros acumulados',R(m-t)]]}};
-TOOLS['regra-de-tres']={f:[['a','A','n',''],['b','B','n',''],['c','C','n',''],['t','Tipo','s','0',['Direta (grandezas crescem juntas)','Inversa (uma cresce, a outra diminui)']]],
+TOOLS['regra-de-tres']={lead:'Preencha os três valores conhecidos. A calculadora descobre o valor que falta, chamado de X.',chips:['A está para B','C está para X'],f:[['a','Primeiro valor conhecido (A)','n','',null,0,'Ex.: 2','Digite o primeiro valor da proporção.'],['b','Valor correspondente a A (B)','n','',null,0,'Ex.: 10','Digite quanto o valor A representa ou custa.'],['c','Novo valor (C)','n','',null,0,'Ex.: 5','Digite o novo valor para descobrir o resultado X.'],['t','Tipo','s','0',['Direta (grandezas crescem juntas)','Inversa (uma cresce, a outra diminui)']]],
 h:'Se A corresponde a B, quanto corresponde a C? Na regra direta, X = B × C ÷ A (ex.: 2 kg custam R$ 10, então 5 kg custam R$ 25). Na inversa, X = A × B ÷ C (ex.: 4 pessoas fazem o trabalho em 6 dias; 8 pessoas levam 3).',
 run:function(v){var inv=v.t==='1';if(inv?v.c===0:v.a===0)throw Error('O divisor não pode ser zero: confira os valores '+(inv?'de C.':'de A.'));return[['X',G(inv?v.a*v.b/v.c:v.b*v.c/v.a)]]}};
 TOOLS['calculadora-de-idade']={f:[['n','Data de nascimento','d',''],['r','Calcular até','d','hoje']],
@@ -381,6 +509,32 @@ TOOLS['jpg-para-png']=img({m:function(){return'image/png'},h:'Converte JPG em PN
 TOOLS['png-para-jpg']=img({m:function(){return'image/jpeg'},h:'Converte PNG em JPG. Áreas transparentes ficam com fundo branco, porque o JPG não tem transparência.'});
 TOOLS['conversor-de-imagem-para-webp']=img({q:1,f:[['q','Qualidade (1 a 100)','n','85']],m:function(){return'image/webp'},h:'Converte JPG ou PNG para WebP, formato que costuma gerar arquivos menores para sites.'});
 
+// QR Code Generator for JavaScript
+// Copyright (c) 2009 Kazuhiko Arase
+// Licensed under the MIT license:
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+
+/* Gerador de QR Code incorporado (licença MIT preservada acima). */
+qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+TOOLS['gerador-de-qr-code']={b:'Gerar QR Code',rows:3,lead:'Cole um link ou digite um texto. O QR Code é criado no seu navegador e você pode baixar a imagem em PNG para usar onde quiser.',chips:['Link ou texto','Imagem PNG','Sem cadastro'],f:[
+['t','Link ou texto do QR Code','ta','',null,0,'Ex.: https://www.exemplo.com.br','Cole aqui o endereço completo do site, começando com https://, ou digite o texto que a pessoa verá ao escanear.'],
+['s','Tamanho da imagem','s','1',['512 × 512 px (pequeno)','1024 × 1024 px (recomendado)','2048 × 2048 px (grande)'],0,null,'Use 1024 px para a maioria dos casos. Escolha 2048 px se for imprimir em tamanho grande.'],
+['e','Correção de erros','s','1',['Baixa','Média (recomendada)','Alta','Máxima'],0,null,'Quanto maior a correção, mais o QR Code tolera sujeira ou danos, mas ele fica com mais detalhes. Para uso comum, deixe em Média.']],
+h:'Cole o link ou texto, escolha o tamanho e clique em Gerar QR Code. Depois, baixe o PNG e teste a leitura com a câmera do celular antes de imprimir ou divulgar. O conteúdo não é enviado a nenhum servidor. Links muito longos geram códigos com muitos detalhes; nesse caso, prefira um endereço curto.',
+run:function(v){
+ var text=v.t.trim();if(!text)throw Error('cole um link ou digite um texto no primeiro campo.');
+ var levels=['L','M','Q','H'],level=levels[+v.e],sizes=[512,1024,2048],size=sizes[+v.s],qr;
+ try{qr=qrcode(0,level);qr.addData(text,'Byte');qr.make()}
+ catch(e){throw Error('o conteúdo é longo demais para um QR Code neste nível de correção. Encurte o link/texto ou escolha uma correção menor.')}
+ var count=qr.getModuleCount(),quiet=4,total=count+quiet*2,canvas=document.createElement('canvas');
+ canvas.width=size;canvas.height=size;var ctx=canvas.getContext('2d'),cell=size/total;
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#000';
+ for(var r=0;r<count;r++)for(var c=0;c<count;c++)if(qr.isDark(r,c))ctx.fillRect(Math.floor((c+quiet)*cell),Math.floor((r+quiet)*cell),Math.ceil(cell),Math.ceil(cell));
+ var url=canvas.toDataURL('image/png'),box=el('div','qr-box'),img=el('img'),download=el('a','btn','Baixar QR Code em PNG');
+ img.src=url;img.alt='QR Code gerado para: '+text;download.href=url;download.download='qr-code-utiliza-facil.png';
+ box.appendChild(img);box.appendChild(download);box.appendChild(el('p',null,'Teste o QR Code com a câmera do celular antes de imprimir ou divulgar.'));
+ return{rows:[['QR Code pronto',size+' × '+size+' px'],['Conteúdo',text],['Correção de erros',['Baixa','Média','Alta','Máxima'][+v.e]]],node:box,nocopy:1}}};
+
 TOOLS['gerador-de-senhas']={b:'Gerar senha',f:[['n','Tamanho','n','16'],['u','Letras maiúsculas','c',1],['l','Letras minúsculas','c',1],['d','Números','c',1],['s','Símbolos','c',1]],
 h:'Gera senhas aleatórias com o gerador criptográfico do navegador. A senha é criada no seu aparelho e não é enviada nem guardada. Senhas longas (16 caracteres ou mais) e únicas para cada conta são as mais seguras.',
 run:function(v){var n=v.n;if(n%1||n<4||n>128)throw Error('O tamanho deve ser um número inteiro entre 4 e 128.');var S=[];if(v.u)S.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');if(v.l)S.push('abcdefghijklmnopqrstuvwxyz');if(v.d)S.push('0123456789');if(v.s)S.push('!@#$%&*?+-_=');if(!S.length)throw Error('Marque pelo menos um tipo de caractere.');
@@ -393,6 +547,102 @@ TOOLS['gerador-de-nomes-de-usuario']={b:'Gerar nomes',f:[['b','Palavra base (opc
 run:function(v){var A=['rapido','sereno','criativo','esperto','tranquilo','curioso','forte','alegre','atento','livre'],N=['falcao','lobo','cometa','rio','pixel','sol','tigre','vento','farol','trilha'],b=v.b.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'').slice(0,16),o=[];
 while(o.length<6){var n=rnd(90)+10,w=b?[b+N[rnd(N.length)],A[rnd(A.length)]+b,b+'_'+n,b+n][rnd(4)]:A[rnd(A.length)]+N[rnd(N.length)]+(rnd(2)?n:'');if(o.indexOf(w)<0)o.push(w)}return{text:o.join('\n')}}};
 
+
+/* ===== Folha de pagamento: tabelas de 2026 =====
+   INSS: Portaria Interministerial MPS/MF nº 13/2026.
+   IRRF e redução: Receita Federal, tributação de 2026 (Leis nº 15.191/2025 e nº 15.270/2025). */
+function round2(x){return Math.round((x+Number.EPSILON)*100)/100}
+function money0(x){return isNaN(x)?0:x}
+function fieldBad(id,msg){var e=Error(msg);e.field=id;throw e}
+function checkMoney(id,x,label){if(x<0)fieldBad(id,'o campo «'+label+'» não pode ser negativo.');return x}
+function checkInt(id,x,label,min,max){if(x%1||x<min||x>max)fieldBad(id,'o campo «'+label+'» deve ser um número inteiro entre '+min+' e '+max+'.');return x}
+function inss2026(base){
+ var faixas=[[1621,.075],[2902.84,.09],[4354.27,.12],[8475.55,.14]],anterior=0,total=0;
+ base=Math.min(Math.max(base,0),8475.55);
+ for(var i=0;i<faixas.length;i++){if(base>anterior)total+=(Math.min(base,faixas[i][0])-anterior)*faixas[i][1];anterior=faixas[i][0]}
+ return round2(total)}
+function irrf2026(rendimento,inss,dependentes,pensao){
+ var legais=inss+dependentes*189.59+pensao,simplificado=607.20,usaSimplificado=simplificado>legais;
+ var deducao=Math.min(rendimento,Math.max(legais,simplificado)),base=Math.max(0,rendimento-deducao);
+ var faixas=[[2428.80,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[Infinity,.275,908.73]],taxa=0,parcela=0;
+ for(var i=0;i<faixas.length;i++)if(base<=faixas[i][0]){taxa=faixas[i][1];parcela=faixas[i][2];break}
+ var antes=round2(Math.max(0,base*taxa-parcela)),reducao=0;
+ if(rendimento<=5000)reducao=Math.min(antes,312.89);
+ else if(rendimento<=7350)reducao=Math.min(antes,Math.max(0,978.62-.133145*rendimento));
+ reducao=round2(reducao);
+ return{base:round2(base),deducao:round2(deducao),usaSimplificado:usaSimplificado,aliquota:taxa,antes:antes,reducao:reducao,imposto:round2(Math.max(0,antes-reducao))}}
+function irRows(ir){
+ var rows=[['Base de cálculo do Imposto de Renda',R(ir.base)],
+ [(ir.usaSimplificado?'Desconto simplificado usado':'Deduções legais usadas'),R(ir.deducao)]];
+ if(ir.reducao>0)rows.push(['Imposto antes da redução de 2026',R(ir.antes)],['Redução do Imposto de Renda em 2026','− '+R(ir.reducao)]);
+ rows.push(['Imposto de Renda (IRRF)','− '+R(ir.imposto)]);
+ return rows}
+
+TOOLS['calculadora-de-salario-liquido']={lead:'Informe o salário bruto e os descontos que você já conhece. A calculadora estima o INSS e o Imposto de Renda pelas tabelas de 2026 e mostra quanto deve sobrar no mês.',chips:['INSS 2026','IRRF 2026','Redução até R$ 7.350'],f:[
+['s','Salário bruto mensal (R$)','n','',null,0,'Ex.: 6.000,00','Digite o salário antes dos descontos, como aparece no contrato ou no holerite.'],
+['a','Outros rendimentos tributáveis no mês (R$)','n','',null,1,'Ex.: 500,00','Opcional. Some aqui horas extras, comissões e adicionais que entram no cálculo do INSS e do Imposto de Renda.'],
+['d','Dependentes para o Imposto de Renda','n','0',null,0,'Ex.: 0','Digite quantos dependentes você informou à empresa. Se não tiver, deixe 0. Cada dependente reduz a base do imposto em R$ 189,59.'],
+['p','Pensão alimentícia judicial (R$)','n','',null,1,'Ex.: 800,00','Opcional. Preencha só se houver desconto de pensão determinada pela Justiça.'],
+['o','Outros descontos em folha (R$)','n','',null,1,'Ex.: 250,00','Opcional. Some vale-transporte, plano de saúde, sindicato e outros descontos que não sejam INSS, Imposto de Renda ou pensão.']],
+h:'Estimativa para empregado CLT com as tabelas de 2026: INSS progressivo de 7,5% a 14% até o teto de R$ 8.475,55 e Imposto de Renda com dedução de R$ 189,59 por dependente ou desconto simplificado de R$ 607,20, o que for mais vantajoso. Em 2026, a redução da Lei nº 15.270/2025 zera o imposto para rendimentos tributáveis de até R$ 5.000,00 e diminui o imposto até R$ 7.350,00. O FGTS é depósito da empresa e não é descontado do salário. Benefícios, faltas, adiantamentos e regras da convenção coletiva podem mudar o valor do holerite.',
+run:function(v){
+ if(v.s<=0)fieldBad('s','digite um salário bruto maior que zero.');
+ var adicionais=checkMoney('a',money0(v.a),'Outros rendimentos'),dependentes=checkInt('d',v.d,'Dependentes',0,20);
+ var pensao=checkMoney('p',money0(v.p),'Pensão alimentícia'),outros=checkMoney('o',money0(v.o),'Outros descontos');
+ var bruto=round2(v.s+adicionais),inss=inss2026(bruto),ir=irrf2026(bruto,inss,dependentes,pensao);
+ var descontos=round2(inss+ir.imposto+pensao+outros);
+ if(descontos>bruto)fieldBad('o','os descontos informados são maiores que o salário bruto. Confira os valores.');
+ var rows=[['Salário líquido estimado',R(bruto-descontos)],['Salário bruto total',R(bruto)],['INSS','− '+R(inss)]];
+ rows=rows.concat(irRows(ir));
+ if(pensao>0)rows.push(['Pensão alimentícia','− '+R(pensao)]);
+ if(outros>0)rows.push(['Outros descontos em folha','− '+R(outros)]);
+ rows.push(['Total de descontos','− '+R(descontos)],['Descontos sobre o bruto',F(bruto?descontos/bruto*100:0)+'%']);
+ return rows}};
+
+TOOLS['calculadora-de-decimo-terceiro']={lead:'Informe o salário bruto e quantos meses você trabalhou no ano. A calculadora mostra o décimo terceiro bruto, as duas parcelas e os descontos de INSS e Imposto de Renda.',chips:['1ª parcela sem desconto','INSS e IR na 2ª parcela','Tabelas de 2026'],f:[
+['s','Salário bruto mensal (R$)','n','',null,0,'Ex.: 4.000,00','Digite a remuneração bruta de referência, incluindo adicionais fixos. Se tiver comissões ou horas extras habituais, some a média mensal.'],
+['m','Meses trabalhados no ano','n','12',null,0,'Ex.: 12','Digite de 1 a 12. Conta como mês inteiro o mês em que você trabalhou 15 dias ou mais. Ano completo: deixe 12.'],
+['d','Dependentes para o Imposto de Renda','n','0',null,0,'Ex.: 0','Digite quantos dependentes você informou à empresa. Se não tiver, deixe 0.'],
+['p','Pensão alimentícia judicial (R$)','n','',null,1,'Ex.: 500,00','Opcional. Preencha só se houver desconto de pensão determinada pela Justiça sobre o décimo terceiro.']],
+h:'O décimo terceiro bruto é o salário dividido por 12 e multiplicado pelos meses trabalhados; mês com 15 dias ou mais conta inteiro. Nesta estimativa, a primeira parcela é metade do valor bruto e não tem desconto. INSS e Imposto de Renda são calculados sobre o décimo terceiro inteiro, pelas tabelas de 2026, e descontados na segunda parcela. A redução do Imposto de Renda de 2026 também é aplicada. Médias de valores variáveis, faltas e diferenças salariais entre a primeira parcela e dezembro podem mudar o valor final.',
+run:function(v){
+ if(v.s<=0)fieldBad('s','digite um salário bruto maior que zero.');
+ var meses=checkInt('m',v.m,'Meses trabalhados no ano',1,12),dependentes=checkInt('d',v.d,'Dependentes',0,20);
+ var pensao=checkMoney('p',money0(v.p),'Pensão alimentícia');
+ var bruto=round2(v.s/12*meses),primeira=round2(bruto/2),inss=inss2026(bruto),ir=irrf2026(bruto,inss,dependentes,pensao);
+ var segunda=round2(bruto-primeira-inss-ir.imposto-pensao);
+ if(segunda<0)fieldBad('p','a pensão informada é maior que o valor disponível na segunda parcela. Confira o valor.');
+ var rows=[['Décimo terceiro líquido total',R(primeira+segunda)],['Décimo terceiro bruto',R(bruto)],['1ª parcela (sem desconto)',R(primeira)],['2ª parcela (com descontos)',R(segunda)],['INSS sobre o décimo terceiro','− '+R(inss)]];
+ rows=rows.concat(irRows(ir));
+ if(pensao>0)rows.push(['Pensão alimentícia','− '+R(pensao)]);
+ return rows}};
+
+TOOLS['calculadora-de-ferias']={lead:'Informe o salário, quantos dias você vai descansar e se vai vender algum dia. A calculadora soma o terço constitucional e estima INSS, Imposto de Renda e o valor líquido das férias.',chips:['Terço constitucional','Abono pecuniário','Tabelas de 2026'],f:[
+['s','Salário bruto mensal (R$)','n','',null,0,'Ex.: 3.000,00','Digite o salário bruto atual, incluindo adicionais fixos como insalubridade ou periculosidade.'],
+['a','Média mensal de valores variáveis (R$)','n','',null,1,'Ex.: 300,00','Opcional. Se você recebe horas extras ou comissões habituais, digite a média mensal. Se não recebe, deixe em branco.'],
+['d','Dias de férias que você vai tirar','n','30',null,0,'Ex.: 30','Digite os dias de descanso. Férias completas sem venda de dias: deixe 30. Se vender 10 dias, digite 20 aqui.'],
+['v','Dias vendidos (abono pecuniário)','n','0',null,0,'Ex.: 0','Digite quantos dias você vai vender, até 10. Se não for vender nenhum dia, deixe 0.'],
+['n','Dependentes para o Imposto de Renda','n','0',null,0,'Ex.: 0','Digite quantos dependentes você informou à empresa. Se não tiver, deixe 0.'],
+['p','Pensão alimentícia judicial (R$)','n','',null,1,'Ex.: 500,00','Opcional. Preencha só se houver desconto de pensão determinada pela Justiça sobre as férias.']],
+h:'O valor dos dias de férias é a remuneração dividida por 30 e multiplicada pelos dias de descanso, mais o terço constitucional. Quem vende dias recebe também o abono pecuniário e o terço sobre o abono, sem desconto de INSS e Imposto de Renda sobre essa parte. Nesta estimativa, INSS e Imposto de Renda de 2026 incidem sobre os dias gozados mais o terço, com a redução do imposto de 2026. O pagamento das férias deve ser feito até dois dias antes do início do descanso. O resultado não inclui o salário dos dias trabalhados no mês nem adiantamento do décimo terceiro.',
+run:function(v){
+ if(v.s<=0)fieldBad('s','digite um salário bruto maior que zero.');
+ var media=checkMoney('a',money0(v.a),'Média mensal de valores variáveis');
+ var dias=checkInt('d',v.d,'Dias de férias que você vai tirar',1,30),vendidos=checkInt('v',v.v,'Dias vendidos',0,10);
+ var dependentes=checkInt('n',v.n,'Dependentes',0,20),pensao=checkMoney('p',money0(v.p),'Pensão alimentícia');
+ if(dias+vendidos>30)fieldBad('v','os dias de descanso mais os dias vendidos não podem passar de 30.');
+ if(vendidos>dias/2)fieldBad('v','você pode vender no máximo um terço das férias. Para vender '+vendidos+' dias, precisa descansar pelo menos '+(vendidos*2)+' dias.');
+ var base=v.s+media,valorDias=round2(base/30*dias),terco=round2(valorDias/3),tributavel=round2(valorDias+terco);
+ var abono=round2(base/30*vendidos),tercoAbono=round2(abono/3),totalAbono=round2(abono+tercoAbono),bruto=round2(tributavel+totalAbono);
+ var inss=inss2026(tributavel),ir=irrf2026(tributavel,inss,dependentes,pensao),liquido=round2(bruto-inss-ir.imposto-pensao);
+ if(liquido<0)fieldBad('p','a pensão informada é maior que o valor líquido das férias. Confira o valor.');
+ var rows=[['Valor líquido estimado das férias',R(liquido)],['Valor dos '+dias+' dias de férias',R(valorDias)],['Terço constitucional',R(terco)]];
+ if(vendidos>0)rows.push(['Abono de '+vendidos+' dias vendidos',R(abono)],['Terço sobre o abono',R(tercoAbono)]);
+ rows.push(['Total bruto das férias',R(bruto)],['INSS','− '+R(inss)]);
+ rows=rows.concat(irRows(ir));
+ if(pensao>0)rows.push(['Pensão alimentícia','− '+R(pensao)]);
+ return rows}};
+
 TOOLS['simulador-de-financiamento']={f:[['p','Valor financiado (R$)','n',''],['i','Taxa de juros (%)','n',''],['t','Período da taxa','s','0',['ao mês','ao ano']],['n','Prazo (meses)','n','360'],['s','Sistema de amortização','s','0',['Price (parcelas fixas)','SAC (parcelas decrescentes)']]],
 h:'Simula as parcelas de um financiamento. Na Price as parcelas são iguais; no SAC a amortização é constante e as parcelas começam maiores e diminuem. O resultado é uma estimativa: não inclui seguros, tarifas, IOF nem correção monetária. Confirme as condições reais com a instituição financeira.',
 run:function(v){if(v.p<=0)throw Error('O valor financiado deve ser maior que zero.');pos(v.i,'Taxa');if(v.n<1||v.n%1)throw Error('O prazo deve ser um número inteiro de meses.');var i=v.t==='1'?Math.pow(1+v.i/100,1/12)-1:v.i/100,n=v.n,a,b,T;
@@ -404,32 +654,101 @@ return[['Dias corridos',F(d,0)],['Semanas',pl(Math.floor(d/7),'semana','semanas'
 TOOLS['horas-trabalhadas']={f:[['e','Entrada','tm','08:00'],['s','Saída','tm','17:00'],['i','Intervalo (minutos)','n','60',null,1],['v','Valor da hora (R$, opcional)','n','',null,1]],h:'Calcula as horas trabalhadas no dia, descontando o intervalo. Se a saída for menor que a entrada, considera-se que o turno passou da meia-noite. Informe o valor da hora para ver o total a receber.',
 run:function(v){var a=HM(v.e,'Entrada'),b=HM(v.s,'Saída'),i=isNaN(v.i)?0:v.i;if(a===b)throw Error('Entrada e saída são iguais.');if(i<0)throw Error('O intervalo não pode ser negativo.');var m=(b-a+1440)%1440-i;if(m<0)throw Error('O intervalo é maior que o período trabalhado.');var o=[['Horas trabalhadas',fHM(m)],['Em horas decimais',F(m/60)]];if(!isNaN(v.v)){pos(v.v,'Valor da hora');o.push(['Total a receber',R(m/60*v.v)])}return o}};
 
+function placeholderFor(f){
+if(f[6])return f[6];
+var l=f[1].toLowerCase(),ty=f[2];
+if(ty==='ta')return 'Cole ou digite o texto aqui...';
+if(ty==='t')return l.indexOf('hh:mm')>-1?'Ex.: 08:30':'Digite aqui...';
+if(ty!=='n')return '';
+if(l.indexOf('r$')>-1)return 'Ex.: 1.000,00';
+if(l.indexOf('%')>-1)return 'Ex.: 10';
+if(l.indexOf('meses')>-1)return 'Ex.: 12';
+if(l.indexOf('(px)')>-1)return l.indexOf('altura')>-1?'Ex.: 1080':'Ex.: 1920';
+if(l.indexOf('qualidade')>-1)return 'Ex.: 80';
+if(l.indexOf('tamanho')>-1)return 'Ex.: 16';
+if(l.indexOf('mínimo')>-1)return 'Ex.: 1';
+if(l.indexOf('máximo')>-1)return 'Ex.: 100';
+if(l.indexOf('quantidade')>-1)return 'Ex.: 1';
+if(l.indexOf('temperatura')>-1)return 'Ex.: 25';
+if(l.indexOf('limite')>-1)return 'Ex.: 280';
+if(l.indexOf('intervalo')>-1)return 'Ex.: 60';
+if(l.indexOf('valor')>-1)return 'Ex.: 100';
+return 'Digite um número. Ex.: 100'}
+function helpFor(f){
+if(f[7])return f[7];
+var l=f[1].toLowerCase(),ty=f[2];
+if(ty==='ta')return 'Cole o texto neste campo ou digite diretamente aqui.';
+if(ty==='d')return 'Clique no campo e selecione a data no calendário.';
+if(ty==='tm')return 'Clique no campo e selecione o horário.';
+if(ty==='s')return 'Clique e escolha uma das opções.';
+if(ty==='f')return 'Clique neste campo para escolher uma imagem do seu aparelho.';
+if(ty==='t')return l.indexOf('hh:mm')>-1?'Digite no formato horas:minutos.':'Digite a informação neste campo.';
+if(ty==='n'){
+ if(l.indexOf('r$')>-1)return 'Digite o valor em reais. Não precisa escrever “R$”; use vírgula para os centavos.';
+ if(l.indexOf('%')>-1)return 'Digite só o número, sem o símbolo %. Exemplo: para 10%, digite 10.';
+ if(l.indexOf('(px)')>-1)return 'Digite a medida em pixels. Deixe em branco para manter a proporção, se o outro campo estiver preenchido.';
+ return 'Digite apenas números neste campo. Use vírgula para casas decimais.'}
+return ''}
+function svgIcon(id){var x=document.createElementNS('http://www.w3.org/2000/svg','svg');x.setAttribute('class','ico');x.setAttribute('aria-hidden','true');var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href',id);x.appendChild(u);return x}
+
 function buildTool(T0){
-var w=el('div'),ui=el('div','tool-ui'),fm=el('form','tf'),inp={},out=el('div','res'),err=el('p','err'),acts=el('div','acts'),go=el('button','go',T0.b||'Calcular'),cl=el('button','sec','Limpar');
+var action=T0.b||'Calcular',w=el('div'),ui=el('div','tool-ui'),fm=el('form','tf'),side=el('div','tool-side'),inp={},out=el('div','res'),err=el('p','err'),acts=el('div','acts'),go=el('button','go',action+'  →'),cl=el('button','sec','Limpar campos');
 err.setAttribute('role','alert');err.hidden=true;out.setAttribute('aria-live','polite');fm.noValidate=true;go.type='submit';cl.type='button';
-T0.f.forEach(function(f){var id=f[0],ty=f[2],c,row=el('div','fld'+(ty==='c'?' chk':'')),lb=el('label',null,f[1]);lb.htmlFor='f-'+id;
-if(ty==='ta'){c=el('textarea');c.rows=7}else if(ty==='s'){c=el('select');f[4].forEach(function(o,i){var op=el('option',null,o);op.value=i;c.appendChild(op)})}
-else{c=el('input');c.type={n:'text',d:'date',tm:'time',t:'text',c:'checkbox',f:'file'}[ty];if(ty==='n')c.inputMode='decimal';if(ty==='f')c.accept='image/*'}
-c.id='f-'+id;inp[id]=c;if(ty==='c'){row.appendChild(c);row.appendChild(lb)}else{row.appendChild(lb);row.appendChild(c)}fm.appendChild(row)});
-function defs(){T0.f.forEach(function(f){var c=inp[f[0]],ty=f[2];if(ty==='c')c.checked=!!f[3];else if(ty==='f')c.value='';else c.value=f[3]==='hoje'?today():f[3]})}
-function fail(x){err.textContent=x.message||'Não foi possível concluir.';err.hidden=false}
+if(T0.lead)w.appendChild(el('p','tool-lead',T0.lead));
+if(T0.chips){var chips=el('ul','tool-chips');T0.chips.forEach(function(x){chips.appendChild(el('li',null,x))});w.appendChild(chips)}
+var head=el('div','form-head'),headText=el('div');
+head.appendChild(el('span','step-badge','Passo 1'));
+headText.appendChild(el('strong',null,'Preencha os dados abaixo'));
+headText.appendChild(el('p',null,'Digite as informações nos campos indicados e depois clique em “'+action+'”. O resultado aparece ao lado, ou logo abaixo no celular.'));
+head.appendChild(headText);fm.appendChild(head);
+
+T0.f.forEach(function(f){
+ var id=f[0],ty=f[2],c,row=el('div','fld'+(ty==='c'?' chk':'')),lb=el('label',null,f[1]);
+ lb.htmlFor='f-'+id;
+ if(ty==='ta'){c=el('textarea');c.rows=T0.rows||7}
+ else if(ty==='s'){c=el('select');f[4].forEach(function(o,i){var op=el('option',null,o);op.value=i;c.appendChild(op)})}
+ else{c=el('input');c.type={n:'text',d:'date',tm:'time',t:'text',c:'checkbox',f:'file'}[ty];if(ty==='n')c.inputMode='decimal';if(ty==='f')c.accept='image/*'}
+ c.id='f-'+id;inp[id]=c;
+ var ph=placeholderFor(f);if(ph)c.placeholder=ph;
+ c.autocomplete='off';
+ c.addEventListener('input',function(){c.classList.remove('invalid');c.removeAttribute('aria-invalid')});
+ c.addEventListener('change',function(){c.classList.remove('invalid');c.removeAttribute('aria-invalid')});
+ if(ty==='c'){row.appendChild(c);row.appendChild(lb)}
+ else{
+  var fh=el('div','fld-head'),badge=el('span','req'+(f[5]?' optional':''),f[5]?'Opcional':'Obrigatório');
+  fh.appendChild(lb);fh.appendChild(badge);row.appendChild(fh);
+  var help=helpFor(f);
+  if(help){var hp=el('p','fld-help',help);hp.id='help-f-'+id;c.setAttribute('aria-describedby',hp.id);row.appendChild(hp)}
+  row.appendChild(c)
+ }
+ fm.appendChild(row)
+});
+var privacy=el('p','privacy-note');privacy.appendChild(svgIcon('#i-shield'));privacy.appendChild(el('span',null,'Privacidade: o cálculo é feito no seu navegador. As informações digitadas não são enviadas nem guardadas.'));fm.appendChild(privacy);
+function defs(){T0.f.forEach(function(f){var c=inp[f[0]],ty=f[2];c.classList.remove('invalid');c.removeAttribute('aria-invalid');if(ty==='c')c.checked=!!f[3];else if(ty==='f')c.value='';else c.value=f[3]==='hoje'?today():f[3]})}
+function emptyResult(){out.textContent='';var box=el('div','result-empty');box.appendChild(svgIcon('#i-result'));box.appendChild(el('strong',null,'Seu resultado aparecerá aqui'));box.appendChild(el('p',null,'Preencha os campos do Passo 1 e clique em “'+action+'” para ver o resultado neste espaço.'));out.appendChild(box)}
+function fail(x){err.textContent='Confira as informações: '+(x.message||'não foi possível concluir.');err.hidden=false;emptyResult();
+ if(x.field&&inp[x.field]){inp[x.field].classList.add('invalid');inp[x.field].setAttribute('aria-invalid','true');inp[x.field].focus({preventScroll:true});inp[x.field].scrollIntoView({behavior:'smooth',block:'center'})}
+ else err.scrollIntoView({behavior:'smooth',block:'center'})}
 function show(r){if(Array.isArray(r))r={rows:r};out.textContent='';var cp=[];
-if(r.rows){var dl=el('dl');r.rows.forEach(function(x){var dv=el('div');dv.appendChild(el('dt',null,x[0]));dv.appendChild(el('dd',null,x[1]));dl.appendChild(dv);cp.push(x[0]+': '+x[1])});out.appendChild(dl)}
-if(r.text!=null){out.appendChild(el('pre',null,r.text));cp=[r.text]}
-if(r.node)out.appendChild(r.node);
-if(!r.nocopy){var b=el('button','sec','Copiar resultado');b.type='button';b.onclick=function(){copy(cp.join('\n'));b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar resultado'},1800)};out.appendChild(b)}}
+ var rh=el('div','result-head'),rt=el('div');rh.appendChild(svgIcon('#i-check'));rt.appendChild(el('strong',null,'Resultado'));rt.appendChild(el('span',null,'Confira os valores abaixo'));rh.appendChild(rt);out.appendChild(rh);
+ if(r.rows){var dl=el('dl');r.rows.forEach(function(x,i){var dv=el('div',i===0?'primary':'');dv.appendChild(el('dt',null,x[0]));dv.appendChild(el('dd',null,x[1]));dl.appendChild(dv);cp.push(x[0]+': '+x[1])});out.appendChild(dl)}
+ if(r.text!=null){out.appendChild(el('pre',null,r.text));cp=[r.text]}
+ if(r.node)out.appendChild(r.node);
+ if(!r.nocopy){var b=el('button','sec','Copiar resultado');b.type='button';b.onclick=function(){copy(cp.join('\n'));b.textContent='Resultado copiado!';setTimeout(function(){b.textContent='Copiar resultado'},1800)};out.appendChild(b)}
+ if(window.innerWidth<860)out.scrollIntoView({behavior:'smooth',block:'start'})}
 function copy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){fb(t)});fb(t)}
 function fb(t){var a=el('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
-fm.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;out.textContent='';var v={};
+function fieldError(f,msg){var e=Error(msg);e.field=f[0];return e}
+fm.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;var v={};
 try{T0.f.forEach(function(f){var id=f[0],ty=f[2],c=inp[id],r=c.value;
-if(ty==='c')v[id]=c.checked;else if(ty==='f')v[id]=c.files[0];
-else if(ty==='n'){if(r.trim()===''){if(!f[5])throw Error('Preencha o campo «'+f[1]+'».');v[id]=NaN}else{v[id]=P(r);if(isNaN(v[id]))throw Error('O campo «'+f[1]+'» precisa ser um número. Use vírgula para decimais.')}}
-else if(ty==='s')v[id]=r;else{if(!r.trim()&&!f[5])throw Error(ty==='ta'?'Digite ou cole um texto.':'Preencha o campo «'+f[1]+'».');v[id]=r}});
+if(ty==='c')v[id]=c.checked;else if(ty==='f'){v[id]=c.files[0];if(!v[id])throw fieldError(f,'escolha uma imagem no campo «'+f[1]+'».')}
+else if(ty==='n'){if(r.trim()===''){if(!f[5])throw fieldError(f,'digite um número no campo «'+f[1]+'».');v[id]=NaN}else{v[id]=P(r);if(isNaN(v[id]))throw fieldError(f,'o campo «'+f[1]+'» precisa ser um número. Use vírgula para decimais, como 10,5.')}}
+else if(ty==='s')v[id]=r;else{if(!r.trim()&&!f[5])throw fieldError(f,ty==='ta'?'digite ou cole um texto no campo indicado.':'preencha o campo «'+f[1]+'».');v[id]=r}});
 Promise.resolve(T0.run(v)).then(show,fail)}catch(x){fail(x)}});
-cl.addEventListener('click',function(){defs();err.hidden=true;out.textContent=''});
-acts.appendChild(go);acts.appendChild(cl);fm.appendChild(acts);defs();ui.appendChild(fm);ui.appendChild(err);ui.appendChild(out);w.appendChild(ui);
-var hw=el('div','how');hw.appendChild(el('h2',null,'Como usar'));hw.appendChild(el('p',null,T0.h));w.appendChild(hw);return w}
-
+cl.addEventListener('click',function(){defs();err.hidden=true;emptyResult();var first=fm.querySelector('input,select,textarea');if(first)first.focus()});
+acts.appendChild(go);acts.appendChild(cl);fm.appendChild(acts);defs();emptyResult();
+side.appendChild(err);side.appendChild(out);ui.appendChild(fm);ui.appendChild(side);w.appendChild(ui);
+var hw=el('div','how');hw.appendChild(el('h2',null,'Como funciona'));hw.appendChild(el('p',null,T0.h));w.appendChild(hw);return w}
 
 /* ===== Dados do site: preencha aqui uma vez e todos os textos se atualizam ===== */
 var SITE={email:'',responsavel:'',documento:'',dominio:'',foro:'',atualizado:'19 de dezembro de 2026'};
@@ -517,6 +836,7 @@ if(a==='ferramentas'&&b){
  t=CATALOG.filter(function(x){return x.slug===b})[0];
  if(t){var c2=catOf(t.cat);d=el('div');d.appendChild(crumbs([['Início','#/'],['Ferramentas','#/ferramentas'],[c2[2],'#/'+c2[0]],[t.name]]));
   d.appendChild(el('h1',null,t.name));
+  var meta=el('div','tool-meta');['Gratuito','Sem cadastro','Resultado na hora'].forEach(function(x){var pill=el('span');pill.appendChild(svgIcon('#i-check'));pill.appendChild(document.createTextNode(x));meta.appendChild(pill)});d.appendChild(meta);
   if(TOOLS[t.slug])d.appendChild(buildTool(TOOLS[t.slug]));else{var n2=el('div','notice');n2.appendChild(el('p',null,'Esta ferramenta ainda está em desenvolvimento e será liberada na próxima etapa do projeto.'));d.appendChild(n2)}
   d.appendChild(el('h2',null,'Outras ferramentas de '+c2[2].toLowerCase()));
   d.appendChild(grid(CATALOG.filter(function(x){return x.cat===t.cat&&x.slug!==t.slug}).slice(0,3)));show(d,t.name);return}}

@@ -305,7 +305,7 @@ mark{background:#fff3b0;color:var(--navy);padding:0 .25rem;border-radius:3px}
       <form class="search" role="search">
         <label for="q" class="sr">Buscar ferramenta</label>
         <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="q" name="q" type="search" placeholder="O que você precisa? Ex.: porcentagem, QR Code, imagem" autocomplete="off" aria-controls="resultados" aria-expanded="false">
+        <input id="q" name="q" type="search" placeholder="O que você precisa? Ex.: porcentagem, QR Code, converter para PDF" autocomplete="off" aria-controls="resultados" aria-expanded="false">
         <button type="submit">Buscar</button>
         <ul id="resultados" class="results" role="listbox" hidden></ul>
       </form>
@@ -350,7 +350,7 @@ mark{background:#fff3b0;color:var(--navy);padding:0 .25rem;border-radius:3px}
   <p class="section-sub">Calculadoras, conversores, texto, imagem, finanças e utilidades digitais em um só lugar.</p>
   <ul class="cats">
     <li><a href="#/calculadoras"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg><span>Calculadoras</span><small>6 ferramentas</small></a></li>
-    <li><a href="#/conversores"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span>Conversores</span><small>4 ferramentas</small></a></li>
+    <li><a href="#/conversores"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span>Conversores</span><small>5 ferramentas</small></a></li>
     <li><a href="#/ferramentas-de-texto"><svg class="ico" aria-hidden="true"><use href="#i-text"/></svg><span>Texto</span><small>5 ferramentas</small></a></li>
     <li><a href="#/ferramentas-de-imagem"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Imagem</span><small>5 ferramentas</small></a></li>
     <li><a href="#/financas"><svg class="ico" aria-hidden="true"><use href="#i-money"/></svg><span>Finanças</span><small>4 ferramentas</small></a></li>
@@ -363,6 +363,7 @@ mark{background:#fff3b0;color:var(--navy);padding:0 .25rem;border-radius:3px}
   <div class="panel" aria-labelledby="h-new">
     <h2 id="h-new">Novidades</h2>
     <ul class="rows">
+      <li><a href="#/ferramentas/conversor-para-pdf"><strong>Conversor para PDF</strong><span>Word, Excel, PowerPoint, imagens e textos em PDF</span></a></li>
       <li><a href="#/ferramentas/simulador-de-financiamento"><strong>Simulador de financiamento</strong><span>Parcelas, juros e total pago</span></a></li>
       <li><a href="#/ferramentas/calculadora-de-ferias"><strong>Calculadora de férias</strong><span>Valor estimado com 1/3 constitucional e abono</span></a></li>
       <li><a href="#/ferramentas/comparador-de-textos"><strong>Comparador de textos</strong><span>Veja o que mudou entre duas versões</span></a></li>
@@ -413,7 +414,7 @@ var HOME_TITLE=document.title;
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function catOf(n){return CATS.filter(function(c){return c[1]===n})[0]}
 var CATALOG=('calculadora-de-porcentagem|Calculadora de porcentagem|Calculadoras;calculadora-de-juros-compostos|Calculadora de juros compostos|Calculadoras;regra-de-tres|Regra de três|Calculadoras;calculadora-de-idade|Calculadora de idade|Calculadoras;calculadora-de-descontos|Calculadora de descontos|Calculadoras;calculadora-de-horas|Calculadora de horas|Calculadoras;'+
-'conversor-de-mb-para-gb|Conversor de MB para GB|Conversores;conversor-de-kb-para-mb|Conversor de KB para MB|Conversores;conversor-de-medidas|Conversor de medidas|Conversores;conversor-celsius-fahrenheit|Celsius para Fahrenheit|Conversores;'+
+'conversor-para-pdf|Conversor para PDF|Conversores;conversor-de-mb-para-gb|Conversor de MB para GB|Conversores;conversor-de-kb-para-mb|Conversor de KB para MB|Conversores;conversor-de-medidas|Conversor de medidas|Conversores;conversor-celsius-fahrenheit|Celsius para Fahrenheit|Conversores;'+
 'contador-de-palavras|Contador de palavras|Texto;contador-de-caracteres|Contador de caracteres|Texto;maiusculas-e-minusculas|Conversor de maiúsculas e minúsculas|Texto;removedor-de-espacos-duplicados|Removedor de espaços duplicados|Texto;comparador-de-textos|Comparador de textos|Texto;'+
 'compressor-de-imagens|Compressor de imagens|Imagem;redimensionador-de-imagens|Redimensionador de imagens|Imagem;jpg-para-png|Conversor de JPG para PNG|Imagem;png-para-jpg|Conversor de PNG para JPG|Imagem;conversor-de-imagem-para-webp|Conversor de imagens para WebP|Imagem;'+
 'gerador-de-qr-code|Gerador de QR Code|Digitais;gerador-de-senhas|Gerador de senhas|Digitais;gerador-de-numeros-aleatorios|Gerador de números aleatórios|Digitais;gerador-de-nomes-de-usuario|Gerador de nomes de usuário|Digitais;'+
@@ -518,6 +519,194 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 /* Gerador de QR Code incorporado (licença MIT preservada acima). */
 qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+
+/* ===== Conversor de documentos para PDF (tudo no navegador) ===== */
+function pdfEsc(t){var map={'\u2018':"'",'\u2019':"'",'\u201C':'"','\u201D':'"','\u2013':'-','\u2014':'-','\u2026':'...','\u00A0':' ','\u2022':'-','\u2192':'->','\u2713':'ok'};
+t=String(t).replace(/[\u2018\u2019\u201C\u201D\u2013\u2014\u2026\u00A0\u2022\u2192\u2713]/g,function(c){return map[c]});
+var out='';for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);if(c<32)continue;out+=c<=255?t[i]:'?'}
+return out.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function pdfBytes(str){var b=new Uint8Array(str.length);for(var i=0;i<str.length;i++)b[i]=str.charCodeAt(i)&255;return b}
+function makePdf(pages,title){
+ var objs=[];function add(x){objs.push(x);return objs.length}
+ var fontId=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+ var fontBId=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ var pageIds=[];
+ pages.forEach(function(pg){
+  var content='',xobj='';
+  if(pg.image){
+   var imgId=add({dict:'<< /Type /XObject /Subtype /Image /Width '+pg.image.w+' /Height '+pg.image.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+pg.image.data.length+' >>',stream:pg.image.data});
+   xobj=' /XObject << /Im1 '+imgId+' 0 R >>';
+   var scale=Math.min((pg.w-72)/pg.image.w,(pg.h-72)/pg.image.h),iw=pg.image.w*scale,ih=pg.image.h*scale;
+   content='q '+iw.toFixed(2)+' 0 0 '+ih.toFixed(2)+' '+((pg.w-iw)/2).toFixed(2)+' '+((pg.h-ih)/2).toFixed(2)+' cm /Im1 Do Q';
+  }else{
+   content='BT /F1 11 Tf 14.5 TL 48 '+(pg.h-56)+' Td';
+   pg.lines.forEach(function(ln,i){if(i)content+=' T*';if(ln)content+=' ('+pdfEsc(ln)+') Tj'});
+   content+=' ET';
+   if(pg.footer)content+=' BT /F1 8 Tf 48 30 Td ('+pdfEsc(pg.footer)+') Tj ET';
+  }
+  var cId=add({dict:'<< /Length '+content.length+' >>',stream:pdfBytes(content)});
+  pageIds.push(add('<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 '+pg.w+' '+pg.h+'] /Resources << /Font << /F1 '+fontId+' 0 R /F2 '+fontBId+' 0 R >>'+xobj+' >> /Contents '+cId+' 0 R >>'));
+ });
+ var pagesId=add('<< /Type /Pages /Kids ['+pageIds.map(function(i){return i+' 0 R'}).join(' ')+'] /Count '+pageIds.length+' >>');
+ var infoId=add('<< /Title ('+pdfEsc(title||'Documento')+') /Producer (Utiliza Facil) >>');
+ var catId=add('<< /Type /Catalog /Pages '+pagesId+' 0 R >>');
+ var parts=[pdfBytes('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n')],offsets=[0],pos=parts[0].length;
+ objs.forEach(function(o,i){
+  offsets.push(pos);
+  var head=(i+1)+' 0 obj\n';
+  if(typeof o==='string'){var body=head+o.replace('PAGES_ID',pagesId)+'\nendobj\n';parts.push(pdfBytes(body));pos+=body.length}
+  else{var h=head+o.dict+'\nstream\n',tail='\nendstream\nendobj\n';parts.push(pdfBytes(h));pos+=h.length;parts.push(o.stream);pos+=o.stream.length;parts.push(pdfBytes(tail));pos+=tail.length}
+ });
+ var xref=pos,x='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ for(var i=1;i<=objs.length;i++)x+=('0000000000'+offsets[i]).slice(-10)+' 00000 n \n';
+ x+='trailer\n<< /Size '+(objs.length+1)+' /Root '+catId+' 0 R /Info '+infoId+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ parts.push(pdfBytes(x));
+ return new Blob(parts,{type:'application/pdf'})}
+function wrapText(text,maxW){
+ var cv=document.createElement('canvas').getContext('2d');cv.font='11px Helvetica, Arial, sans-serif';
+ var out=[];
+ String(text).replace(/\r\n?/g,'\n').split('\n').forEach(function(raw){
+  var line=raw.replace(/\t/g,'    ');
+  if(!line.trim()){out.push('');return}
+  var words=line.split(/(\s+)/),cur='';
+  words.forEach(function(w){
+   if(cv.measureText(cur+w).width<=maxW||!cur){cur+=w;return}
+   out.push(cur.replace(/\s+$/,''));cur=w.replace(/^\s+/,'');
+   while(cv.measureText(cur).width>maxW&&cur.length>1){var n=cur.length;while(n>1&&cv.measureText(cur.slice(0,n)).width>maxW)n--;out.push(cur.slice(0,n));cur=cur.slice(n)}
+  });
+  out.push(cur.replace(/\s+$/,''));
+ });
+ return out}
+function textPages(title,text){
+ var lines=wrapText(text,499),per=47,pages=[];
+ for(var i=0;i<lines.length;i+=per)pages.push({w:595,h:842,lines:lines.slice(i,i+per),footer:title});
+ if(!pages.length)pages.push({w:595,h:842,lines:['(documento sem texto)'],footer:title});
+ return pages}
+function unzipEntries(buf){
+ var v=new DataView(buf),u=new Uint8Array(buf),eocd=-1;
+ for(var i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--){if(v.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw Error('arquivo compactado inválido ou protegido.');
+ var count=v.getUint16(eocd+10,true),off=v.getUint32(eocd+16,true),entries={};
+ for(var n=0;n<count;n++){
+  if(v.getUint32(off,true)!==0x02014b50)break;
+  var method=v.getUint16(off+10,true),csize=v.getUint32(off+20,true),nlen=v.getUint16(off+28,true),elen=v.getUint16(off+30,true),clen=v.getUint16(off+32,true),lho=v.getUint32(off+42,true);
+  var name=new TextDecoder().decode(u.subarray(off+46,off+46+nlen));
+  entries[name]={method:method,csize:csize,lho:lho};
+  off+=46+nlen+elen+clen;
+ }
+ return{buf:buf,entries:entries,
+  read:function(name){var e=entries[name];if(!e)return Promise.resolve(null);
+   var dv=new DataView(buf),nl=dv.getUint16(e.lho+26,true),el=dv.getUint16(e.lho+28,true),start=e.lho+30+nl+el;
+   var data=new Uint8Array(buf,start,e.csize);
+   if(e.method===0)return Promise.resolve(data.slice());
+   if(e.method!==8||typeof DecompressionStream==='undefined')return Promise.reject(Error('este navegador não conseguiu descompactar o documento.'));
+   var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+   return new Response(stream).arrayBuffer().then(function(ab){return new Uint8Array(ab)})},
+  text:function(name){return this.read(name).then(function(b){return b?new TextDecoder('utf-8').decode(b):null})}}}
+function xmlDoc(x){return new DOMParser().parseFromString(x,'text/xml')}
+function xmlParas(doc,paraNames,textNames){
+ var out=[],paras=doc.getElementsByTagName('*');
+ for(var i=0;i<paras.length;i++){var p=paras[i];if(paraNames.indexOf(p.localName)<0)continue;
+  var parts=[],nodes=p.getElementsByTagName('*');
+  for(var j=0;j<nodes.length;j++){var nd=nodes[j];
+   if(textNames.indexOf(nd.localName)>-1)parts.push(nd.textContent);
+   else if(nd.localName==='tab')parts.push('\t');
+   else if(nd.localName==='br'||nd.localName==='line-break')parts.push('\n')}
+  out.push(parts.join(''))}
+ return out.join('\n')}
+function officeText(ext,buf){
+ var z=unzipEntries(buf);
+ if(ext==='docx')return z.text('word/document.xml').then(function(x){if(!x)throw Error('não foi possível ler o Word.');return xmlParas(xmlDoc(x),['p'],['t'])});
+ if(ext==='pptx'){
+  var slides=Object.keys(z.entries).filter(function(n){return /^ppt\/slides\/slide\d+\.xml$/.test(n)})
+   .sort(function(a,b){return (+a.match(/(\d+)\.xml$/)[1])-(+b.match(/(\d+)\.xml$/)[1])});
+  return Promise.all(slides.map(function(n){return z.text(n)})).then(function(xs){
+   return xs.map(function(x,i){return 'Slide '+(i+1)+'\n'+xmlParas(xmlDoc(x),['p'],['t'])}).join('\n\n')})}
+ if(ext==='xlsx'){
+  return Promise.all([z.text('xl/sharedStrings.xml')].concat(
+   Object.keys(z.entries).filter(function(n){return /^xl\/worksheets\/sheet\d+\.xml$/.test(n)}).sort()
+    .map(function(n){return z.text(n)}))).then(function(xs){
+   var shared=[];
+   if(xs[0]){var si=xmlDoc(xs[0]).getElementsByTagName('*');
+    for(var i=0;i<si.length;i++)if(si[i].localName==='si')shared.push(si[i].textContent)}
+   return xs.slice(1).map(function(x,si2){
+    var rows=xmlDoc(x).getElementsByTagName('*'),lines=[];
+    for(var i=0;i<rows.length;i++){if(rows[i].localName!=='row')continue;
+     var cells=rows[i].getElementsByTagName('*'),vals=[];
+     for(var j=0;j<cells.length;j++){if(cells[j].localName!=='c')continue;
+      var t=cells[j].getAttribute('t'),val='';
+      var kids=cells[j].getElementsByTagName('*');
+      for(var k=0;k<kids.length;k++){if(kids[k].localName==='v')val=kids[k].textContent;if(kids[k].localName==='t')val+=kids[k].textContent}
+      if(t==='s'&&shared[+val]!=null)val=shared[+val];
+      vals.push(val)}
+     if(vals.some(function(v){return v!==''}))lines.push(vals.join('\t'))}
+    return 'Planilha '+(si2+1)+'\n'+lines.join('\n')}).join('\n\n')})}
+ if(ext==='odt'||ext==='ods'||ext==='odp')
+  return z.text('content.xml').then(function(x){if(!x)throw Error('não foi possível ler o documento.');return xmlParas(xmlDoc(x),['p','h'],['span'])||xmlDoc(x).documentElement.textContent});
+ if(ext==='epub'){
+  var docs=Object.keys(z.entries).filter(function(n){return /\.(xhtml|html|htm)$/i.test(n)}).sort();
+  return Promise.all(docs.map(function(n){return z.text(n)})).then(function(xs){
+   return xs.map(function(x){var d=new DOMParser().parseFromString(x,'text/html');return d.body?d.body.textContent:''}).join('\n\n')})}
+ return Promise.reject(Error('formato não suportado.'))}
+function rtfText(t){
+ return t.replace(/\\'([0-9a-f]{2})/gi,function(m,h){return String.fromCharCode(parseInt(h,16))})
+  .replace(/\\u(-?\d+)\??/g,function(m,n){n=+n;return String.fromCharCode(n<0?n+65536:n)})
+  .replace(/\\par[d]?\b/g,'\n').replace(/\\tab\b/g,'\t')
+  .replace(/\{\\\*[^}]*\}/g,'').replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'')}
+function htmlText(t){
+ var d=new DOMParser().parseFromString(t,'text/html');
+ d.querySelectorAll('script,style').forEach(function(n){n.remove()});
+ d.querySelectorAll('p,div,li,tr,h1,h2,h3,h4,h5,h6,br').forEach(function(n){n.appendChild(document.createTextNode('\n'))});
+ return d.body?d.body.textContent.replace(/\n{3,}/g,'\n\n'):' '}
+function imagePage(file){
+ return new Promise(function(ok,no){
+  var u=URL.createObjectURL(file),im=new Image();
+  im.onerror=function(){URL.revokeObjectURL(u);no(Error('não foi possível ler a imagem '+file.name+'.'))};
+  im.onload=function(){URL.revokeObjectURL(u);
+   var W=im.naturalWidth,H=im.naturalHeight,scale=Math.min(1,2000/Math.max(W,H));
+   W=Math.max(1,Math.round(W*scale));H=Math.max(1,Math.round(H*scale));
+   var c=document.createElement('canvas');c.width=W;c.height=H;
+   var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
+   c.toBlob(function(bl){if(!bl)return no(Error('não foi possível processar a imagem.'));
+    bl.arrayBuffer().then(function(ab){
+     var landscape=W>H;
+     ok({w:landscape?842:595,h:landscape?595:842,image:{w:W,h:H,data:new Uint8Array(ab)}})})},'image/jpeg',.9)};
+  im.src=u})}
+TOOLS['conversor-para-pdf']={b:'Converter para PDF',
+ lead:'Escolha um ou vários documentos do seu aparelho. A conversão acontece no seu navegador, sem enviar os arquivos para nenhum servidor, e você baixa o PDF no final.',
+ chips:['Word, Excel e PowerPoint','Imagens e textos','Sem cadastro'],
+ f:[['files','Documento(s) para converter','f','',null,0,'','Clique para escolher um ou vários arquivos: DOCX, XLSX, PPTX, ODT, ODS, ODP, EPUB, RTF, TXT, CSV, HTML ou imagens (JPG, PNG, WebP...). Limite total de 25 MB.',
+   '.docx,.xlsx,.pptx,.odt,.ods,.odp,.epub,.rtf,.txt,.md,.csv,.tsv,.json,.xml,.html,.htm,.log,image/*,.pdf',1]],
+ h:'Formatos aceitos: Word (.docx), Excel (.xlsx), PowerPoint (.pptx), LibreOffice (.odt, .ods, .odp), EPUB, RTF, textos (.txt, .md, .csv, .tsv, .json, .xml, .html) e imagens (JPG, PNG, WebP, GIF, BMP). Você pode selecionar vários arquivos de uma vez: eles entram no mesmo PDF, na ordem escolhida. Documentos antigos do Office (.doc, .xls, .ppt) e arquivos protegidos por senha não são aceitos — salve como .docx, .xlsx ou .pptx e tente de novo. A conversão preserva o conteúdo e a ordem do texto; fontes, cores, tabelas complexas e imagens dentro de documentos do Office podem sair simplificados. Imagens ocupam uma página cada. Tudo é processado no seu navegador: nenhum arquivo é enviado ou guardado.',
+ run:function(v){
+  var files=v.files,total=files.reduce(function(a,f){return a+f.size},0);
+  if(total>25e6)throw Error('os arquivos somam mais de 25 MB. Converta em partes menores.');
+  var pdfs=files.filter(function(f){return /\.pdf$/i.test(f.name)||f.type==='application/pdf'});
+  if(pdfs.length&&files.length>1)throw Error('arquivo PDF não pode ser juntado com outros aqui. Converta os demais sem o PDF.');
+  var base=(files[0].name.replace(/\.[^.]+$/,'')||'documento');
+  function result(blob,pages,note){
+   var url=URL.createObjectURL(blob),dv=el('div');
+   var a=el('a','btn','Baixar PDF');a.href=url;a.download=base+'-utiliza-facil.pdf';
+   var open=el('a','btn','Abrir PDF');open.href=url;open.target='_blank';open.rel='noopener';
+   dv.appendChild(a);dv.appendChild(document.createTextNode(' '));dv.appendChild(open);
+   return{rows:[['PDF pronto',base+'-utiliza-facil.pdf'],['Arquivos convertidos',String(files.length)],['Páginas',String(pages)],['Tamanho do PDF',F(blob.size/1024,1)+' KB']].concat(note?[note]:[]),node:dv,nocopy:1}}
+  if(pdfs.length)return Promise.resolve(result(files[0],'—',['Observação','O arquivo já era PDF; o download é uma cópia dele.']));
+  var jobs=files.map(function(file){
+   var ext=(file.name.split('.').pop()||'').toLowerCase();
+   if(/^image\//.test(file.type)||/^(jpg|jpeg|png|webp|gif|bmp|avif)$/.test(ext))
+    return imagePage(file).then(function(pg){return[pg]});
+   if(['docx','xlsx','pptx','odt','ods','odp','epub'].indexOf(ext)>-1)
+    return file.arrayBuffer().then(function(buf){return officeText(ext,buf)})
+     .then(function(t){return textPages(file.name,t)});
+   if(['txt','md','csv','tsv','json','xml','log','rtf','html','htm'].indexOf(ext)>-1||/^text\//.test(file.type))
+    return file.text().then(function(t){
+     if(ext==='rtf')t=rtfText(t);else if(ext==='html'||ext==='htm')t=htmlText(t);
+     return textPages(file.name,t)});
+   throw Error('o formato de «'+file.name+'» não é aceito. Use DOCX, XLSX, PPTX, ODT, ODS, ODP, EPUB, RTF, texto ou imagem; arquivos .doc, .xls e .ppt antigos precisam ser salvos no formato novo.')});
+  return Promise.all(jobs).then(function(groups){
+   var pages=[];groups.forEach(function(g){pages=pages.concat(g)});
+   return result(makePdf(pages,base),pages.length)})}};
+
 TOOLS['gerador-de-qr-code']={b:'Gerar QR Code',rows:3,lead:'Cole um link ou digite um texto. O QR Code é criado no seu navegador e você pode baixar a imagem em PNG para usar onde quiser.',chips:['Link ou texto','Imagem PNG','Sem cadastro'],f:[
 ['t','Link ou texto do QR Code','ta','',null,0,'Ex.: https://www.exemplo.com.br','Cole aqui o endereço completo do site, começando com https://, ou digite o texto que a pessoa verá ao escanear.'],
 ['s','Tamanho da imagem','s','1',['512 × 512 px (pequeno)','1024 × 1024 px (recomendado)','2048 × 2048 px (grande)'],0,null,'Use 1024 px para a maioria dos casos. Escolha 2048 px se for imprimir em tamanho grande.'],
@@ -709,7 +898,7 @@ T0.f.forEach(function(f){
  lb.htmlFor='f-'+id;
  if(ty==='ta'){c=el('textarea');c.rows=T0.rows||7}
  else if(ty==='s'){c=el('select');f[4].forEach(function(o,i){var op=el('option',null,o);op.value=i;c.appendChild(op)})}
- else{c=el('input');c.type={n:'text',d:'date',tm:'time',t:'text',c:'checkbox',f:'file'}[ty];if(ty==='n')c.inputMode='decimal';if(ty==='f')c.accept='image/*'}
+ else{c=el('input');c.type={n:'text',d:'date',tm:'time',t:'text',c:'checkbox',f:'file'}[ty];if(ty==='n')c.inputMode='decimal';if(ty==='f'){c.accept=f[8]||'image/*';if(f[9])c.multiple=true}}
  c.id='f-'+id;inp[id]=c;
  var ph=placeholderFor(f);if(ph)c.placeholder=ph;
  c.autocomplete='off';
@@ -743,7 +932,7 @@ function fb(t){var a=el('textarea');a.value=t;a.style.position='fixed';a.style.o
 function fieldError(f,msg){var e=Error(msg);e.field=f[0];return e}
 fm.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;var v={};
 try{T0.f.forEach(function(f){var id=f[0],ty=f[2],c=inp[id],r=c.value;
-if(ty==='c')v[id]=c.checked;else if(ty==='f'){v[id]=c.files[0];if(!v[id])throw fieldError(f,'escolha uma imagem no campo «'+f[1]+'».')}
+if(ty==='c')v[id]=c.checked;else if(ty==='f'){v[id]=f[9]?Array.prototype.slice.call(c.files):c.files[0];if(f[9]?!v[id].length:!v[id])throw fieldError(f,'escolha um arquivo no campo «'+f[1]+'».')}
 else if(ty==='n'){if(r.trim()===''){if(!f[5])throw fieldError(f,'digite um número no campo «'+f[1]+'».');v[id]=NaN}else{v[id]=P(r);if(isNaN(v[id]))throw fieldError(f,'o campo «'+f[1]+'» precisa ser um número. Use vírgula para decimais, como 10,5.')}}
 else if(ty==='s')v[id]=r;else{if(!r.trim()&&!f[5])throw fieldError(f,ty==='ta'?'digite ou cole um texto no campo indicado.':'preencha o campo «'+f[1]+'».');v[id]=r}});
 Promise.resolve(T0.run(v)).then(show,fail)}catch(x){fail(x)}});
